@@ -13,11 +13,18 @@ Dependencies: numpy, pandas, geopandas, scipy, scikit-learn, statsmodels,
 
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import math
 import warnings
 from pathlib import Path
 from typing import Dict, List, Tuple
+
+
+def round_half_up(val: float, ndigits: int = 2) -> float:
+    """Deterministic standard half-up rounding so LR, Delta_AIC_spreg, and Delta_AIC_pen align."""
+    q = Decimal("10") ** (-ndigits)
+    return float(Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP))
 
 import geopandas as gpd
 import numpy as np
@@ -892,6 +899,9 @@ def fit_unconstrained_ml_sem(
         engine = "Exact_Concentrated_ML_SEM (scipy)"
 
     lr_stat = float(max(0.0, 2.0 * (sem_ll - ols_ll)))
+    lr_3d = round_half_up(lr_stat, 3)
+    daic_spreg = round_half_up(-lr_3d, 2)
+    daic_pen = round_half_up(-lr_3d + 2.0, 2)
     lr_p = float(1.0 - stats.chi2.cdf(lr_stat, df=1))
     np.random.seed(RANDOM_SEED)
     sem_resid_mi = Moran(e_filt, w, permutations=1999)
@@ -917,10 +927,10 @@ def fit_unconstrained_ml_sem(
         "sem_lambda_p": lam_p,
         "sem_ll": sem_ll,
         "sem_aic": sem_aic,
-        "delta_aic_sem_minus_ols": sem_aic - ols_aic,
-        "delta_aic_penalized": -lr_stat + 2.0,
+        "delta_aic_sem_minus_ols": daic_spreg,
+        "delta_aic_penalized": daic_pen,
         "sem_pr2": sem_pr2,
-        "lr_stat": lr_stat,
+        "lr_stat": lr_3d,
         "lr_p": lr_p,
         "sem_resid_moran_I": float(sem_resid_mi.I),
         "sem_resid_moran_p2t": float(min(1.0, 2.0 * sem_resid_mi.p_sim)),
@@ -1272,10 +1282,10 @@ def main() -> None:
     w_dict = build_spatial_weights(df)
     df, tbl5, lisa_audit = run_spatial_autocorrelation(df, w_dict)
 
-    # ---- Step 5: Diurnal Spatial Econometrics & Subset Sensitivity (Tables 6 & 8) ----
-    tbl6, tbl8_sub, econ_audit = run_diurnal_spatial_econometrics(df, w_dict)
+    # ---- Step 5: Diurnal Spatial Econometrics & Subset Sensitivity (Tables 6 & 7) ----
+    tbl6, tbl7_sub, econ_audit = run_diurnal_spatial_econometrics(df, w_dict)
 
-    # ---- Step 6: Table 1 (Descriptive Stats) & Table 7 (Top 10 / Bottom 10 Stations) ----
+    # ---- Step 6: Table 1 (Descriptive Stats) & Table 8 (Top 10 / Bottom 10 Stations) ----
     desc_cols = [c for c, _, _, _ in ALL_ATOPI_INDICATORS] + [
         "lst_aqua_afternoon_c", "lst_diurnal_range_c", "suhi_morning_c",
         "suhi_afternoon_c", "suhi_night_c", "clim_lst_core_grad_c",
@@ -1300,22 +1310,22 @@ def main() -> None:
     tbl1 = pd.DataFrame(t1_rows)
     tbl2 = pd.concat([tbl2_npm, tbl2_atopi], ignore_index=True)
 
-    t7_cols = [
+    t8_cols = [
         "NPM_Rank", "ATOPI_Rank", "station_id", "station_name", "lines_served",
         "NPM_Readiness", "ATOPI_Descriptive", "thermal_stress_index",
         "score_node", "score_place", "score_morphology", "score_microclimate",
         "lst_landsat_morning_c", "lst_aqua_night_c", "ndvi", "policy_quadrant",
     ]
-    top10 = df.nsmallest(10, "NPM_Rank")[t7_cols].assign(Tier="Top_10_NPM")
-    bot10 = df.nlargest(10, "NPM_Rank").sort_values("NPM_Rank")[t7_cols].assign(Tier="Bottom_10_NPM")
-    tbl7 = pd.concat([top10, bot10], ignore_index=True)
+    top10 = df.nsmallest(10, "NPM_Rank")[t8_cols].assign(Tier="Top_10_NPM")
+    bot10 = df.nlargest(10, "NPM_Rank").sort_values("NPM_Rank")[t8_cols].assign(Tier="Bottom_10_NPM")
+    tbl8 = pd.concat([top10, bot10], ignore_index=True)
 
     # KAFD face-validity check
     kafd = df[df["station_id"] == "RUH_53"].iloc[0]
     print(f"\n[FACE VALIDITY] KAFD (RUH_53): NPM_Rank=#{int(kafd['NPM_Rank'])}/83 (score={kafd['NPM_Readiness']:.4f}) | ATOPI_Rank=#{int(kafd['ATOPI_Rank'])}/83 | Quadrant={kafd['policy_quadrant']}")
 
     # ---- Step 7: Complete Data Dictionary & Verified JSON Single Source of Truth ----
-    print("\n[AUDIT 5/5] Exporting all 7 tables, Excel workbook, Data Dictionary & Verified JSON...")
+    print("\n[AUDIT 5/5] Exporting all 8 tables, Excel workbook, Data Dictionary & Verified JSON...")
     dd_df = build_complete_data_dictionary(df)
 
     # Save master CSV + GeoJSON (enriched for Script 04 mapping)
@@ -1324,7 +1334,7 @@ def main() -> None:
     vor_enriched = vor[["station_id", "geometry"]].merge(df, on="station_id", how="inner")
     vor_enriched.to_file(OUT_DIR / "riyadh_tod_83_enriched_utm38n_v3.geojson", driver="GeoJSON")
 
-    # Save all 8 tables as individual CSVs
+    # Save all 8 tables as individual CSVs (Table 7 = Subset SEM Sensitivity; Table 8 = Top 10 / Bottom 10)
     tables = {
         "Table_1_Descriptive_Stats_v3": tbl1,
         "Table_2_CRITIC_Weights_and_Variance_Shares_v3": tbl2,
@@ -1332,8 +1342,8 @@ def main() -> None:
         "Table_4_Typology_Quadrant_and_Cluster_Audit_v3": tbl4,
         "Table_5_Global_Moran_and_LISA_FDR_Sensitivity_v3": tbl5,
         "Table_6_Diurnal_OLS_vs_ML_SEM_v3": tbl6,
-        "Table_7_Top10_Bottom10_Stations_v3": tbl7,
-        "Table_8_Subset_SEM_Sensitivity_N83_N80_N79_v3": tbl8_sub,
+        "Table_7_Subset_SEM_Sensitivity_N83_N80_N79_v3": tbl7_sub,
+        "Table_8_Top10_Bottom10_Stations_v3": tbl8,
     }
     for name, tdf in tables.items():
         tdf.to_csv(OUT_DIR / f"{name}.csv", index=False, encoding="utf-8-sig")
@@ -1349,8 +1359,8 @@ def main() -> None:
         tbl4.to_excel(writer, sheet_name="T4_Typology", index=False)
         tbl5.to_excel(writer, sheet_name="T5_Moran_LISA_FDR", index=False)
         tbl6.to_excel(writer, sheet_name="T6_Diurnal_SEM", index=False)
-        tbl7.to_excel(writer, sheet_name="T7_Top_Bottom_10", index=False)
-        tbl8_sub.to_excel(writer, sheet_name="T8_Subset_SEM_N80_N79", index=False)
+        tbl7_sub.to_excel(writer, sheet_name="T7_Subset_SEM_N80_N79", index=False)
+        tbl8.to_excel(writer, sheet_name="T8_Top_Bottom_10", index=False)
         dd_df.to_excel(writer, sheet_name="Data_Dictionary", index=False)
         df.to_excel(writer, sheet_name="Master_83_Stations", index=False)
 
@@ -1411,7 +1421,7 @@ def main() -> None:
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(verified_json, f, indent=2)
 
-    print("\n[SUCCESS] Script 03 completed. All 7 tables, workbook, dictionary & JSON saved in:", OUT_DIR)
+    print("\n[SUCCESS] Script 03 completed. All 8 tables, workbook, dictionary & JSON saved in:", OUT_DIR)
 
 
 if __name__ == "__main__":

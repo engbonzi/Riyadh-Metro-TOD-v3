@@ -69,29 +69,35 @@ MORPH_CLOSE_M = 25.0               # Morphological closing to fill minor intra-b
 STATION_CORE_M = 25.0              # Minimal station footprint guaranteeing containment (dist = 0.0 m)
 MIN_RING_AREA_SQM = 500.0          # Minimum valid area (0.0005 km^2) for a ring geometry
 
-# Official Riyadh Metro Exclusion Documentation (85 Master Plan -> 83 Operational)
+# Official Riyadh Metro Exclusion Documentation (85 Master Plan -> 83 Operational as of Q1 2025)
 EXCLUDED_STATIONS_AUDIT = [
     {
         "category": "Deferred / Unmapped Master-Plan Infill Stations (n=2)",
         "count": 2,
-        "scope_source": "RCRC 85-Station Master Plan vs. 83 Operational Complexes",
+        "operational_cutoff_and_source": (
+            "Operational as of Q1 2025 (post-January 5, 2025 six-line public rollout baseline); "
+            "reconciled across Royal Commission for Riyadh City (RCRC) official six-line network maps/rosters "
+            "and OpenStreetMap passenger rail infrastructure (railway=station / subway=yes)."
+        ),
         "exclusion_rationale": (
-            "Two northern master-plan infill sites—As Sahafah on Line 1 Blue (between KAFD and "
-            "Dr. Sulaiman Al Habib, ~24.7895 N, 46.6382 E) and Governmental Complex on Line 4 Yellow "
-            "(between SABIC and PNU 1, ~24.8278 N, 46.7153 E)—exhibited elevated/at-grade track "
-            "viaducts without active passenger station complexes in OpenStreetMap and operational "
-            "schedules at baseline cutoff, yielding 83 operational public complexes (94 platform-line "
-            "incidences across L1=25, L2=15, L3=22, L4=9, L5=12, L6=11 minus 2 duplicates at 3-line "
-            "KAFD and 9 duplicates across two-line interchanges)."
+            "Two northern master-plan infill sites from the 85-station RCRC master plan—As Sahafah on Line 1 Blue "
+            "(between KAFD and Dr. Sulaiman Al Habib, ~24.7895 N, 46.6382 E) and Governmental Complex on Line 4 Yellow "
+            "(between SABIC and PNU 1, ~24.8278 N, 46.7153 E)—remained deferred/unopened at the Q1 2025 operational "
+            "cutoff and lacked active passenger station complexes in OpenStreetMap, yielding exactly 83 operational "
+            "public complexes (94 platform-line incidences across L1=25, L2=15, L3=22, L4=9, L5=12, L6=11 minus 2 "
+            "duplicates at 3-line KAFD and 9 duplicates across two-line interchanges)."
         ),
     },
     {
         "category": "Princess Nourah bint Abdulrahman University Internal APM (n=13)",
         "count": 13,
-        "scope_source": "PNU Campus Automated People Mover (closed institutional loop)",
+        "operational_cutoff_and_source": (
+            "Operational as of Q1 2025; PNU Campus Automated People Mover (closed institutional loop) vs. "
+            "RCRC six-line public Riyadh Metro rapid transit network."
+        ),
         "exclusion_rationale": (
             "Closed-campus university monorail/APM system physically and operationally distinct from "
-            "the 6-line public Riyadh Metro rapid transit network; public interface is captured "
+            "the 6-line public Riyadh Metro rapid transit network; public rapid-transit interface is captured "
             "via Line 4 Yellow stations RUH_68 (PNU 1) and RUH_69 (PNU 2)."
         ),
     },

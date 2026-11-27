@@ -390,8 +390,8 @@
         "sem_lambda_se": 0.0822,
         "sem_lambda_p": 1.4040797008042502e-19,
         "sem_aic": 130.98,
-        "delta_aic": -18.89,
-        "delta_aic_penalized": -16.89,
+        "delta_aic": -18.9,
+        "delta_aic_penalized": -16.9,
         "lr_stat": 18.895,
         "lr_p": 1.3813061604972532e-05,
         "sem_resid_moran_I": 0.0946,
@@ -512,7 +512,7 @@
       "Afternoon_MODIS_1km_1330LT__KNN-6": {
         "sem_lambda": 0.7441,
         "sem_aic": 130.98,
-        "delta_aic_penalized": -16.89,
+        "delta_aic_penalized": -16.9,
         "lr_stat": 18.895
       },
       "Afternoon_MODIS_1km_1330LT__KNN-4": {
@@ -603,8 +603,8 @@
             "ols_r2": 0.5489,
             "sem_lambda": 0.7441,
             "sem_lambda_p": 1.4040797008042502e-19,
-            "delta_aic_spreg": -18.89,
-            "delta_aic_penalized": -16.89,
+            "delta_aic_spreg": -18.9,
+            "delta_aic_penalized": -16.9,
             "lr_stat": 18.895,
             "lr_p": 1.3813061604972532e-05,
             "sem_resid_moran_I": 0.0946,
