@@ -1,0 +1,37 @@
+{
+  "n_catchments": 83,
+  "geometry_types": {
+    "Polygon": 83
+  },
+  "n_multipolygons": 0,
+  "n_invalid_geometries": 0,
+  "n_stations_outside_polygon": 0,
+  "max_station_to_polygon_dist_m": 0.0,
+  "max_radial_extent_m": 800.0,
+  "n_exceeding_800m_cap": 0,
+  "n_overlapping_pairs": 0,
+  "max_pairwise_overlap_sqm": 0.0,
+  "rings_0_400m_count": 83,
+  "rings_400_800m_count": 81,
+  "stations_without_400_800m_walkable_network": [
+    "RUH_06",
+    "RUH_07"
+  ],
+  "benchmark_stations": {
+    "RUH_53_KAFD": {
+      "exclusive_area_sqkm": 0.2112,
+      "true_ped_shed_ratio": 0.105,
+      "station_to_poly_dist_m": 0.0
+    },
+    "RUH_37_Ishbiliyah": {
+      "max_radial_extent_m": 800.0,
+      "exclusive_area_sqkm": 0.9582
+    },
+    "RUH_77_Salahaddin": {
+      "station_to_poly_dist_m": 0.0
+    },
+    "RUH_83_Western_Station": {
+      "station_to_poly_dist_m": 0.0
+    }
+  }
+}

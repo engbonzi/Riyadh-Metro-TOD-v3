@@ -1,0 +1,1108 @@
+{
+  "sample_size": 83,
+  "valid_radial_ring_pairs": 81,
+  "elevation_stations_above_698m_desert_cap": [
+    {
+      "station_id": "RUH_47",
+      "station_name": "Jeddah Road",
+      "lines_served": "L3_Orange",
+      "elevation_m": 776.37
+    },
+    {
+      "station_id": "RUH_81",
+      "station_name": "Tuwaiq",
+      "lines_served": "L3_Orange",
+      "elevation_m": 766.4
+    },
+    {
+      "station_id": "RUH_05",
+      "station_name": "Ad Douh",
+      "lines_served": "L3_Orange",
+      "elevation_m": 740.95
+    },
+    {
+      "station_id": "RUH_83",
+      "station_name": "Western Station",
+      "lines_served": "L3_Orange",
+      "elevation_m": 714.78
+    }
+  ],
+  "physics_and_integrity_audit": {
+    "quad_r2_landsat_morning": 0.4561,
+    "quad_r2_modis_afternoon": 0.59932,
+    "quad_r2_modis_night": 0.79749,
+    "sd_modis_afternoon_c": 0.8119,
+    "sd_modis_night_c": 0.8785,
+    "unique_modis_afternoon": 83,
+    "unique_modis_night": 83,
+    "mean_suhi_morning_c": -2.813,
+    "mean_suhi_afternoon_c": -2.778,
+    "mean_suhi_night_c": 4.542,
+    "stations_positive_suhi_morning": 0,
+    "stations_positive_suhi_afternoon": 1,
+    "stations_positive_suhi_night": 83,
+    "ghsl_pop_density_mean_sqkm": 9942.19,
+    "ghsl_pop_density_max_sqkm": 20537.54,
+    "ghsl_built_fraction_range": [
+      0.0548,
+      0.574
+    ],
+    "ghsl_built_fraction_at_cap_n": 0,
+    "valid_radial_gradient_n": 81,
+    "mean_radial_core_grad_c": 0.025,
+    "ndvi_max": 0.151
+  },
+  "critic_npm_meta": {
+    "index_name": "NPM_Readiness_12Ind",
+    "n_indicators": 12,
+    "spearman_vs_equal_weight": 0.99131,
+    "spearman_vs_equal_weight_p": 3.936416408101441e-73,
+    "pearson_vs_equal_weight": 0.99634,
+    "dimension_weight_vs_var_shares": {
+      "Morphology": {
+        "CRITIC_Weight": 0.3121,
+        "Equal_Weight": 0.3333,
+        "Actual_VarCov_Share": 0.1698
+      },
+      "Node": {
+        "CRITIC_Weight": 0.3486,
+        "Equal_Weight": 0.3333,
+        "Actual_VarCov_Share": 0.3529
+      },
+      "Place": {
+        "CRITIC_Weight": 0.3393,
+        "Equal_Weight": 0.3333,
+        "Actual_VarCov_Share": 0.4772
+      }
+    }
+  },
+  "critic_atopi_meta": {
+    "index_name": "ATOPI_Descriptive_16Ind",
+    "n_indicators": 16,
+    "spearman_vs_equal_weight": 0.99473,
+    "spearman_vs_equal_weight_p": 6.639073421376338e-82,
+    "pearson_vs_equal_weight": 0.99541,
+    "dimension_weight_vs_var_shares": {
+      "Microclimate": {
+        "CRITIC_Weight": 0.2486,
+        "Equal_Weight": 0.25,
+        "Actual_VarCov_Share": -0.0444
+      },
+      "Morphology": {
+        "CRITIC_Weight": 0.2291,
+        "Equal_Weight": 0.25,
+        "Actual_VarCov_Share": 0.1753
+      },
+      "Node": {
+        "CRITIC_Weight": 0.2602,
+        "Equal_Weight": 0.25,
+        "Actual_VarCov_Share": 0.3575
+      },
+      "Place": {
+        "CRITIC_Weight": 0.2621,
+        "Equal_Weight": 0.25,
+        "Actual_VarCov_Share": 0.5115
+      }
+    }
+  },
+  "non_circularity_correlations": {
+    "NPM_vs_lst_landsat_morning_c": {
+      "spearman_rho": -0.1831,
+      "p": 0.09755726390786963
+    },
+    "NPM_vs_lst_aqua_afternoon_c": {
+      "spearman_rho": -0.2627,
+      "p": 0.01643948338284028
+    },
+    "NPM_vs_lst_aqua_night_c": {
+      "spearman_rho": 0.5403,
+      "p": 1.349101177941442e-07
+    },
+    "NPM_vs_ndvi": {
+      "spearman_rho": 0.0895,
+      "p": 0.4208074045248371
+    },
+    "NPM_vs_albedo": {
+      "spearman_rho": -0.4711,
+      "p": 6.96136576897175e-06
+    }
+  },
+  "sensitivity_npm": {
+    "dirichlet_mean_rho": 0.89363,
+    "dirichlet_p05_rho": 0.80815,
+    "dirichlet_min_rho": 0.57749,
+    "dirichlet_mean_top10_jaccard": 0.4973,
+    "median_station_rank_95ci_width": 30.0,
+    "loo_min_rho": 0.95808,
+    "loo_mean_rho": 0.98291
+  },
+  "sensitivity_atopi": {
+    "dirichlet_mean_rho": 0.85088,
+    "dirichlet_p05_rho": 0.68719,
+    "dirichlet_min_rho": 0.08448,
+    "dirichlet_mean_top10_jaccard": 0.4335,
+    "median_station_rank_95ci_width": 41.0,
+    "loo_min_rho": 0.95185,
+    "loo_mean_rho": 0.9842
+  },
+  "typology_audit": {
+    "npm_median_threshold": 0.43274,
+    "thermal_stress_median_threshold": 0.50122,
+    "policy_quadrant_counts": {
+      "Q1_Benchmark_Cool_TOD": 23,
+      "Q4_Dual_Deficit_Intervention": 23,
+      "Q2_Priority_Heat_Retrofit_TOD": 19,
+      "Q3_Infill_Intensification_Opportunity": 18
+    },
+    "policy_quadrant_external_kruskal_wallis": {
+      "_methodological_note": "Quadrants are deterministic median splits on NPM_Readiness and thermal_stress_index; Kruskal-Wallis is reported solely for external covariates not used as split axes.",
+      "ghsl_bldg_height_m": {
+        "H": 23.8795,
+        "p": 2.646998223702364e-05
+      },
+      "elevation_m": {
+        "H": 35.0587,
+        "p": 1.1839456453403405e-07
+      }
+    },
+    "kmeans_all83_audit": {
+      "subset": "All_83_Stations",
+      "n": 83,
+      "optimal_k_by_silhouette": 2,
+      "k_silhouettes": {
+        "k2_silhouette": 0.392,
+        "k3_silhouette": 0.3347,
+        "k4_silhouette": 0.2615,
+        "k5_silhouette": 0.2745,
+        "k6_silhouette": 0.2751
+      },
+      "optimal_k_mean_silhouette": 0.392,
+      "per_cluster_silhouette": {
+        "C1": 0.4369,
+        "C2": 0.2411
+      },
+      "multiseed_20_mean_ari": 1.0,
+      "multiseed_20_min_ari": 1.0,
+      "bootstrap_200_mean_ari": 0.8095,
+      "ward_agreement_ari": 0.6354
+    },
+    "kmeans_urban80_audit": {
+      "subset": "Urban_Only_80_Airport_Isolated",
+      "n": 80,
+      "optimal_k_by_silhouette": 2,
+      "k_silhouettes": {
+        "k2_silhouette": 0.3769,
+        "k3_silhouette": 0.318,
+        "k4_silhouette": 0.239,
+        "k5_silhouette": 0.2708,
+        "k6_silhouette": 0.2667
+      },
+      "optimal_k_mean_silhouette": 0.3769,
+      "per_cluster_silhouette": {
+        "C1": 0.4078,
+        "C2": 0.2625
+      },
+      "multiseed_20_mean_ari": 1.0,
+      "multiseed_20_min_ari": 1.0,
+      "bootstrap_200_mean_ari": 0.7347,
+      "ward_agreement_ari": 0.5489
+    }
+  },
+  "spatial_autocorrelation_knn6": {
+    "NPM_Readiness": {
+      "global_moran_I": 0.4008,
+      "global_z_sim": 7.5329,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 21,
+      "lisa_fdr_sig_n": 7,
+      "lisa_fdr_HH": 4,
+      "lisa_fdr_LL": 3,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 0,
+      "min_p_2t_observed": 0.0002
+    },
+    "ATOPI_Descriptive": {
+      "global_moran_I": 0.3706,
+      "global_z_sim": 6.9491,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 19,
+      "lisa_fdr_sig_n": 6,
+      "lisa_fdr_HH": 4,
+      "lisa_fdr_LL": 2,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 0,
+      "min_p_2t_observed": 0.0002
+    },
+    "lst_landsat_morning_c": {
+      "global_moran_I": 0.4389,
+      "global_z_sim": 8.156,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 29,
+      "lisa_fdr_sig_n": 4,
+      "lisa_fdr_HH": 1,
+      "lisa_fdr_LL": 3,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 0,
+      "min_p_2t_observed": 0.0002
+    },
+    "lst_aqua_afternoon_c": {
+      "global_moran_I": 0.5314,
+      "global_z_sim": 9.9061,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 22,
+      "lisa_fdr_sig_n": 15,
+      "lisa_fdr_HH": 3,
+      "lisa_fdr_LL": 12,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 0,
+      "min_p_2t_observed": 0.0002
+    },
+    "lst_aqua_night_c": {
+      "global_moran_I": 0.5383,
+      "global_z_sim": 10.3998,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 24,
+      "lisa_fdr_sig_n": 16,
+      "lisa_fdr_HH": 13,
+      "lisa_fdr_LL": 3,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 0,
+      "min_p_2t_observed": 0.0002
+    },
+    "thermal_stress_index": {
+      "global_moran_I": 0.6142,
+      "global_z_sim": 11.1627,
+      "global_p_2t": 0.0002,
+      "lisa_raw_sig_n": 38,
+      "lisa_fdr_sig_n": 22,
+      "lisa_fdr_HH": 15,
+      "lisa_fdr_LL": 6,
+      "lisa_fdr_HL": 0,
+      "lisa_fdr_LH": 1,
+      "min_p_2t_observed": 0.0002
+    }
+  },
+  "econometrics_audit": {
+    "vif_audit": {
+      "r_ghsl_height_vs_pop": 0.9011,
+      "p_ghsl_height_vs_pop": 3.9207361128598006e-31,
+      "r_ghsl_height_vs_built_frac": 0.5673,
+      "vifs_before_pruning": {
+        "ghsl_bldg_height_m": 7.929,
+        "ghsl_pop_density_sqkm": 10.088,
+        "ghsl_built_fraction": 2.665,
+        "ndvi": 1.622,
+        "albedo": 1.585,
+        "morph_intersec_density": 1.299,
+        "true_ped_shed_ratio": 2.789,
+        "elevation_m": 1.221
+      },
+      "dropped_predictors": [
+        {
+          "variable": "ghsl_pop_density_sqkm",
+          "reason": "Collinear with GHSL building height (r=0.901, VIF_before=10.09)"
+        }
+      ],
+      "retained_predictors": [
+        "ghsl_bldg_height_m",
+        "ghsl_built_fraction",
+        "ndvi",
+        "albedo",
+        "morph_intersec_density",
+        "true_ped_shed_ratio",
+        "elevation_m"
+      ],
+      "vifs_after_pruning": {
+        "ghsl_bldg_height_m": 2.234,
+        "ghsl_built_fraction": 2.572,
+        "ndvi": 1.602,
+        "albedo": 1.527,
+        "morph_intersec_density": 1.299,
+        "true_ped_shed_ratio": 2.047,
+        "elevation_m": 1.171
+      },
+      "max_vif_after_pruning": 2.572
+    },
+    "models_knn6": {
+      "Morning_Landsat_30m_1030LT": {
+        "engine": "spreg.ML_Error (full)",
+        "ols_r2": 0.5332,
+        "ols_adj_r2": 0.4897,
+        "ols_aic": 188.97,
+        "ols_resid_moran_I": 0.2092,
+        "ols_resid_moran_p2t": 0.001,
+        "sem_lambda": 0.6064,
+        "sem_lambda_se": 0.1138,
+        "sem_lambda_p": 9.801067345635351e-08,
+        "sem_aic": 175.76,
+        "delta_aic": -13.21,
+        "delta_aic_penalized": -11.21,
+        "lr_stat": 13.212,
+        "lr_p": 0.00027818151806746627,
+        "sem_resid_moran_I": 0.0023,
+        "sem_resid_moran_p2t": 0.756,
+        "sem_betas_std": {
+          "ghsl_bldg_height_m": {
+            "beta": -0.1341,
+            "se": 0.1222,
+            "p": 0.27225575235969035
+          },
+          "ghsl_built_fraction": {
+            "beta": -0.3504,
+            "se": 0.109,
+            "p": 0.0013001120180265175
+          },
+          "ndvi": {
+            "beta": -0.3266,
+            "se": 0.0896,
+            "p": 0.00026880278328630464
+          },
+          "albedo": {
+            "beta": -0.3323,
+            "se": 0.0897,
+            "p": 0.00021118336750896723
+          },
+          "morph_intersec_density": {
+            "beta": 0.0777,
+            "se": 0.0955,
+            "p": 0.415460754551395
+          },
+          "true_ped_shed_ratio": {
+            "beta": -0.0365,
+            "se": 0.1044,
+            "p": 0.7264334340118312
+          },
+          "elevation_m": {
+            "beta": -0.2738,
+            "se": 0.1085,
+            "p": 0.011636402067108868
+          }
+        }
+      },
+      "Afternoon_MODIS_1km_1330LT": {
+        "engine": "spreg.ML_Error (full)",
+        "ols_r2": 0.5489,
+        "ols_adj_r2": 0.5068,
+        "ols_aic": 149.87,
+        "ols_resid_moran_I": 0.2114,
+        "ols_resid_moran_p2t": 0.004,
+        "sem_lambda": 0.7441,
+        "sem_lambda_se": 0.0822,
+        "sem_lambda_p": 1.4040797008042502e-19,
+        "sem_aic": 130.98,
+        "delta_aic": -18.89,
+        "delta_aic_penalized": -16.89,
+        "lr_stat": 18.895,
+        "lr_p": 1.3813061604972532e-05,
+        "sem_resid_moran_I": 0.0946,
+        "sem_resid_moran_p2t": 0.078,
+        "sem_betas_std": {
+          "ghsl_bldg_height_m": {
+            "beta": -0.2401,
+            "se": 0.0947,
+            "p": 0.01126677878760308
+          },
+          "ghsl_built_fraction": {
+            "beta": -0.105,
+            "se": 0.0812,
+            "p": 0.19591251103874363
+          },
+          "ndvi": {
+            "beta": -0.1133,
+            "se": 0.0668,
+            "p": 0.08994003077312673
+          },
+          "albedo": {
+            "beta": -0.0856,
+            "se": 0.0673,
+            "p": 0.20374288092272919
+          },
+          "morph_intersec_density": {
+            "beta": 0.0673,
+            "se": 0.0724,
+            "p": 0.3526745918779912
+          },
+          "true_ped_shed_ratio": {
+            "beta": -0.0839,
+            "se": 0.0784,
+            "p": 0.2849716828884745
+          },
+          "elevation_m": {
+            "beta": -0.2192,
+            "se": 0.0912,
+            "p": 0.01625742884201575
+          }
+        }
+      },
+      "Night_MODIS_1km_0130LT": {
+        "engine": "spreg.ML_Error (full)",
+        "ols_r2": 0.6352,
+        "ols_adj_r2": 0.6012,
+        "ols_aic": 145.32,
+        "ols_resid_moran_I": 0.2887,
+        "ols_resid_moran_p2t": 0.001,
+        "sem_lambda": 0.8409,
+        "sem_lambda_se": 0.0562,
+        "sem_lambda_p": 1.5336784780229188e-50,
+        "sem_aic": 113.86,
+        "delta_aic": -31.46,
+        "delta_aic_penalized": -29.46,
+        "lr_stat": 31.464,
+        "lr_p": 2.032138135543704e-08,
+        "sem_resid_moran_I": 0.1402,
+        "sem_resid_moran_p2t": 0.009,
+        "sem_betas_std": {
+          "ghsl_bldg_height_m": {
+            "beta": 0.3466,
+            "se": 0.0854,
+            "p": 4.9366905467433584e-05
+          },
+          "ghsl_built_fraction": {
+            "beta": 0.0931,
+            "se": 0.0714,
+            "p": 0.1921719891121384
+          },
+          "ndvi": {
+            "beta": 0.0863,
+            "se": 0.0585,
+            "p": 0.1402788550982338
+          },
+          "albedo": {
+            "beta": 0.1617,
+            "se": 0.0593,
+            "p": 0.006432095419014093
+          },
+          "morph_intersec_density": {
+            "beta": 0.0348,
+            "se": 0.0638,
+            "p": 0.5851986537256199
+          },
+          "true_ped_shed_ratio": {
+            "beta": 0.142,
+            "se": 0.0692,
+            "p": 0.040055941469330475
+          },
+          "elevation_m": {
+            "beta": -0.1404,
+            "se": 0.0878,
+            "p": 0.10978006891529789
+          }
+        }
+      }
+    },
+    "weight_sensitivity": {
+      "Morning_Landsat_30m_1030LT__KNN-6": {
+        "sem_lambda": 0.6064,
+        "sem_aic": 175.76,
+        "delta_aic_penalized": -11.21,
+        "lr_stat": 13.212
+      },
+      "Morning_Landsat_30m_1030LT__KNN-4": {
+        "sem_lambda": 0.4787,
+        "sem_aic": 178.12,
+        "delta_aic_penalized": -8.85,
+        "lr_stat": 10.852
+      },
+      "Morning_Landsat_30m_1030LT__KNN-8": {
+        "sem_lambda": 0.6577,
+        "sem_aic": 175.89,
+        "delta_aic_penalized": -11.08,
+        "lr_stat": 13.084
+      },
+      "Afternoon_MODIS_1km_1330LT__KNN-6": {
+        "sem_lambda": 0.7441,
+        "sem_aic": 130.98,
+        "delta_aic_penalized": -16.89,
+        "lr_stat": 18.895
+      },
+      "Afternoon_MODIS_1km_1330LT__KNN-4": {
+        "sem_lambda": 0.7121,
+        "sem_aic": 123.91,
+        "delta_aic_penalized": -23.96,
+        "lr_stat": 25.959
+      },
+      "Afternoon_MODIS_1km_1330LT__KNN-8": {
+        "sem_lambda": 0.7025,
+        "sem_aic": 135.87,
+        "delta_aic_penalized": -12.0,
+        "lr_stat": 13.999
+      },
+      "Night_MODIS_1km_0130LT__KNN-6": {
+        "sem_lambda": 0.8409,
+        "sem_aic": 113.86,
+        "delta_aic_penalized": -29.46,
+        "lr_stat": 31.464
+      },
+      "Night_MODIS_1km_0130LT__KNN-4": {
+        "sem_lambda": 0.8291,
+        "sem_aic": 100.29,
+        "delta_aic_penalized": -43.03,
+        "lr_stat": 45.032
+      },
+      "Night_MODIS_1km_0130LT__KNN-8": {
+        "sem_lambda": 0.8159,
+        "sem_aic": 126.53,
+        "delta_aic_penalized": -16.79,
+        "lr_stat": 18.79
+      }
+    },
+    "subset_sensitivity_knn6": {
+      "N83_All_Stations": {
+        "n": 83,
+        "max_vif": 2.572,
+        "regimes": {
+          "Morning_Landsat_30m_1030LT": {
+            "ols_r2": 0.5332,
+            "sem_lambda": 0.6064,
+            "sem_lambda_p": 9.801067345635351e-08,
+            "delta_aic_spreg": -13.21,
+            "delta_aic_penalized": -11.21,
+            "lr_stat": 13.212,
+            "lr_p": 0.00027818151806746627,
+            "sem_resid_moran_I": 0.0023,
+            "sem_resid_moran_p2t": 0.756,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.1341,
+                "se": 0.1222,
+                "p": 0.27226
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.3504,
+                "se": 0.109,
+                "p": 0.0013
+              },
+              "ndvi": {
+                "beta": -0.3266,
+                "se": 0.0896,
+                "p": 0.00027
+              },
+              "albedo": {
+                "beta": -0.3323,
+                "se": 0.0897,
+                "p": 0.00021
+              },
+              "morph_intersec_density": {
+                "beta": 0.0777,
+                "se": 0.0955,
+                "p": 0.41546
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.0365,
+                "se": 0.1044,
+                "p": 0.72643
+              },
+              "elevation_m": {
+                "beta": -0.2738,
+                "se": 0.1085,
+                "p": 0.01164
+              }
+            }
+          },
+          "Afternoon_MODIS_1km_1330LT": {
+            "ols_r2": 0.5489,
+            "sem_lambda": 0.7441,
+            "sem_lambda_p": 1.4040797008042502e-19,
+            "delta_aic_spreg": -18.89,
+            "delta_aic_penalized": -16.89,
+            "lr_stat": 18.895,
+            "lr_p": 1.3813061604972532e-05,
+            "sem_resid_moran_I": 0.0946,
+            "sem_resid_moran_p2t": 0.078,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.2401,
+                "se": 0.0947,
+                "p": 0.01127
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.105,
+                "se": 0.0812,
+                "p": 0.19591
+              },
+              "ndvi": {
+                "beta": -0.1133,
+                "se": 0.0668,
+                "p": 0.08994
+              },
+              "albedo": {
+                "beta": -0.0856,
+                "se": 0.0673,
+                "p": 0.20374
+              },
+              "morph_intersec_density": {
+                "beta": 0.0673,
+                "se": 0.0724,
+                "p": 0.35267
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.0839,
+                "se": 0.0784,
+                "p": 0.28497
+              },
+              "elevation_m": {
+                "beta": -0.2192,
+                "se": 0.0912,
+                "p": 0.01626
+              }
+            }
+          },
+          "Night_MODIS_1km_0130LT": {
+            "ols_r2": 0.6352,
+            "sem_lambda": 0.8409,
+            "sem_lambda_p": 1.5336784780229188e-50,
+            "delta_aic_spreg": -31.46,
+            "delta_aic_penalized": -29.46,
+            "lr_stat": 31.464,
+            "lr_p": 2.032138135543704e-08,
+            "sem_resid_moran_I": 0.1402,
+            "sem_resid_moran_p2t": 0.009,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": 0.3466,
+                "se": 0.0854,
+                "p": 5e-05
+              },
+              "ghsl_built_fraction": {
+                "beta": 0.0931,
+                "se": 0.0714,
+                "p": 0.19217
+              },
+              "ndvi": {
+                "beta": 0.0863,
+                "se": 0.0585,
+                "p": 0.14028
+              },
+              "albedo": {
+                "beta": 0.1617,
+                "se": 0.0593,
+                "p": 0.00643
+              },
+              "morph_intersec_density": {
+                "beta": 0.0348,
+                "se": 0.0638,
+                "p": 0.5852
+              },
+              "true_ped_shed_ratio": {
+                "beta": 0.142,
+                "se": 0.0692,
+                "p": 0.04006
+              },
+              "elevation_m": {
+                "beta": -0.1404,
+                "se": 0.0878,
+                "p": 0.10978
+              }
+            }
+          }
+        }
+      },
+      "N80_No_Airport_Enclaves": {
+        "n": 80,
+        "max_vif": 2.395,
+        "regimes": {
+          "Morning_Landsat_30m_1030LT": {
+            "ols_r2": 0.5732,
+            "sem_lambda": 0.5869,
+            "sem_lambda_p": 8.568549832561173e-07,
+            "delta_aic_spreg": -11.93,
+            "delta_aic_penalized": -9.93,
+            "lr_stat": 11.926,
+            "lr_p": 0.0005534602830761237,
+            "sem_resid_moran_I": 0.014,
+            "sem_resid_moran_p2t": 0.551,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.1887,
+                "se": 0.1178,
+                "p": 0.10916
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.2137,
+                "se": 0.101,
+                "p": 0.03441
+              },
+              "ndvi": {
+                "beta": -0.4098,
+                "se": 0.0787,
+                "p": 0.0
+              },
+              "albedo": {
+                "beta": -0.3859,
+                "se": 0.0919,
+                "p": 3e-05
+              },
+              "morph_intersec_density": {
+                "beta": 0.0596,
+                "se": 0.0893,
+                "p": 0.50473
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.126,
+                "se": 0.0946,
+                "p": 0.18294
+              },
+              "elevation_m": {
+                "beta": -0.2679,
+                "se": 0.1018,
+                "p": 0.0085
+              }
+            }
+          },
+          "Afternoon_MODIS_1km_1330LT": {
+            "ols_r2": 0.4492,
+            "sem_lambda": 0.6504,
+            "sem_lambda_p": 6.936071722924915e-10,
+            "delta_aic_spreg": -14.78,
+            "delta_aic_penalized": -12.78,
+            "lr_stat": 14.78,
+            "lr_p": 0.00012078126452919058,
+            "sem_resid_moran_I": 0.0636,
+            "sem_resid_moran_p2t": 0.175,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.1824,
+                "se": 0.0905,
+                "p": 0.04375
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.0704,
+                "se": 0.0761,
+                "p": 0.35497
+              },
+              "ndvi": {
+                "beta": -0.1189,
+                "se": 0.0597,
+                "p": 0.0463
+              },
+              "albedo": {
+                "beta": -0.0761,
+                "se": 0.0699,
+                "p": 0.27604
+              },
+              "morph_intersec_density": {
+                "beta": 0.0443,
+                "se": 0.068,
+                "p": 0.51495
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.0844,
+                "se": 0.0713,
+                "p": 0.23642
+              },
+              "elevation_m": {
+                "beta": -0.2075,
+                "se": 0.0808,
+                "p": 0.01023
+              }
+            }
+          },
+          "Night_MODIS_1km_0130LT": {
+            "ols_r2": 0.6237,
+            "sem_lambda": 0.5904,
+            "sem_lambda_p": 6.291962230789698e-07,
+            "delta_aic_spreg": -9.38,
+            "delta_aic_penalized": -7.38,
+            "lr_stat": 9.377,
+            "lr_p": 0.0021975238093160376,
+            "sem_resid_moran_I": 0.0657,
+            "sem_resid_moran_p2t": 0.181,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": 0.1411,
+                "se": 0.0719,
+                "p": 0.04974
+              },
+              "ghsl_built_fraction": {
+                "beta": 0.1725,
+                "se": 0.0616,
+                "p": 0.00512
+              },
+              "ndvi": {
+                "beta": -0.0178,
+                "se": 0.048,
+                "p": 0.71146
+              },
+              "albedo": {
+                "beta": -0.0205,
+                "se": 0.0561,
+                "p": 0.71472
+              },
+              "morph_intersec_density": {
+                "beta": 0.0559,
+                "se": 0.0545,
+                "p": 0.30551
+              },
+              "true_ped_shed_ratio": {
+                "beta": 0.0698,
+                "se": 0.0577,
+                "p": 0.22679
+              },
+              "elevation_m": {
+                "beta": -0.2155,
+                "se": 0.0623,
+                "p": 0.00054
+              }
+            }
+          }
+        }
+      },
+      "N79_No_Airports_No_KAFD": {
+        "n": 79,
+        "max_vif": 2.423,
+        "regimes": {
+          "Morning_Landsat_30m_1030LT": {
+            "ols_r2": 0.7069,
+            "sem_lambda": 0.6042,
+            "sem_lambda_p": 1.8518609191403234e-07,
+            "delta_aic_spreg": -15.49,
+            "delta_aic_penalized": -13.49,
+            "lr_stat": 15.485,
+            "lr_p": 8.31492318159599e-05,
+            "sem_resid_moran_I": -0.0071,
+            "sem_resid_moran_p2t": 0.798,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.2162,
+                "se": 0.0932,
+                "p": 0.02029
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.1436,
+                "se": 0.0804,
+                "p": 0.07401
+              },
+              "ndvi": {
+                "beta": -0.4703,
+                "se": 0.0627,
+                "p": 0.0
+              },
+              "albedo": {
+                "beta": -0.5273,
+                "se": 0.0737,
+                "p": 0.0
+              },
+              "morph_intersec_density": {
+                "beta": 0.0162,
+                "se": 0.0698,
+                "p": 0.81593
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.2618,
+                "se": 0.0749,
+                "p": 0.00047
+              },
+              "elevation_m": {
+                "beta": -0.2507,
+                "se": 0.0814,
+                "p": 0.00206
+              }
+            }
+          },
+          "Afternoon_MODIS_1km_1330LT": {
+            "ols_r2": 0.4588,
+            "sem_lambda": 0.6356,
+            "sem_lambda_p": 5.590773044250777e-09,
+            "delta_aic_spreg": -13.67,
+            "delta_aic_penalized": -11.67,
+            "lr_stat": 13.673,
+            "lr_p": 0.00021757298101166,
+            "sem_resid_moran_I": 0.0642,
+            "sem_resid_moran_p2t": 0.133,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": -0.1893,
+                "se": 0.0907,
+                "p": 0.03689
+              },
+              "ghsl_built_fraction": {
+                "beta": -0.0639,
+                "se": 0.0775,
+                "p": 0.40983
+              },
+              "ndvi": {
+                "beta": -0.1287,
+                "se": 0.0607,
+                "p": 0.03403
+              },
+              "albedo": {
+                "beta": -0.0961,
+                "se": 0.0714,
+                "p": 0.17814
+              },
+              "morph_intersec_density": {
+                "beta": 0.0383,
+                "se": 0.0676,
+                "p": 0.57154
+              },
+              "true_ped_shed_ratio": {
+                "beta": -0.0999,
+                "se": 0.0722,
+                "p": 0.16642
+              },
+              "elevation_m": {
+                "beta": -0.2057,
+                "se": 0.0805,
+                "p": 0.01062
+              }
+            }
+          },
+          "Night_MODIS_1km_0130LT": {
+            "ols_r2": 0.6244,
+            "sem_lambda": 0.5578,
+            "sem_lambda_p": 8.87277386546852e-06,
+            "delta_aic_spreg": -7.96,
+            "delta_aic_penalized": -5.96,
+            "lr_stat": 7.956,
+            "lr_p": 0.0047932605250883276,
+            "sem_resid_moran_I": 0.0609,
+            "sem_resid_moran_p2t": 0.204,
+            "sem_betas_std": {
+              "ghsl_bldg_height_m": {
+                "beta": 0.1353,
+                "se": 0.0727,
+                "p": 0.06275
+              },
+              "ghsl_built_fraction": {
+                "beta": 0.1806,
+                "se": 0.0636,
+                "p": 0.00455
+              },
+              "ndvi": {
+                "beta": -0.0198,
+                "se": 0.0494,
+                "p": 0.68912
+              },
+              "albedo": {
+                "beta": -0.0223,
+                "se": 0.058,
+                "p": 0.69987
+              },
+              "morph_intersec_density": {
+                "beta": 0.0528,
+                "se": 0.0548,
+                "p": 0.3357
+              },
+              "true_ped_shed_ratio": {
+                "beta": 0.0665,
+                "se": 0.0593,
+                "p": 0.26192
+              },
+              "elevation_m": {
+                "beta": -0.221,
+                "se": 0.0621,
+                "p": 0.00037
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "benchmark_stations": {
+    "KAFD_RUH_53": {
+      "NPM_Rank": 25,
+      "NPM_EqualWeight_Rank": 33,
+      "NPM_Readiness": 0.47354,
+      "ATOPI_Rank": 25,
+      "ATOPI_Descriptive": 0.46868,
+      "exclusive_area_sqkm": 0.2112,
+      "true_ped_shed_ratio": 0.105,
+      "morph_intersec_density": 94.697,
+      "morph_ped_infra_share": 0.8298,
+      "albedo": 0.2407463030698718,
+      "lst_landsat_morning_c": 49.2570026359831,
+      "policy_quadrant": "Q1_Benchmark_Cool_TOD",
+      "loo_rank_when_dropped": {
+        "node_lines_count": {
+          "rank": 58,
+          "score": 0.4193
+        },
+        "node_rail_closeness": {
+          "rank": 21,
+          "score": 0.452
+        },
+        "node_feeder_bus_count": {
+          "rank": 23,
+          "score": 0.5034
+        },
+        "true_ped_shed_ratio": {
+          "rank": 12,
+          "score": 0.503
+        },
+        "ghsl_pop_density_sqkm": {
+          "rank": 32,
+          "score": 0.4602
+        },
+        "ghsl_built_fraction": {
+          "rank": 23,
+          "score": 0.4638
+        },
+        "place_poi_density": {
+          "rank": 27,
+          "score": 0.5024
+        },
+        "place_landuse_entropy_raw": {
+          "rank": 15,
+          "score": 0.4858
+        },
+        "morph_intersec_density": {
+          "rank": 16,
+          "score": 0.5087
+        },
+        "morph_link_node_ratio": {
+          "rank": 18,
+          "score": 0.4735
+        },
+        "morph_avg_block_len": {
+          "rank": 17,
+          "score": 0.4789
+        },
+        "morph_ped_infra_share": {
+          "rank": 54,
+          "score": 0.4267
+        }
+      }
+    },
+    "Top_3_NPM": [
+      {
+        "station_id": "RUH_36",
+        "station_name": "Bank Al Bilad",
+        "NPM_Readiness": 0.58672,
+        "NPM_Rank": 1
+      },
+      {
+        "station_id": "RUH_15",
+        "station_name": "Al Inma Bank",
+        "NPM_Readiness": 0.58164,
+        "NPM_Rank": 2
+      },
+      {
+        "station_id": "RUH_11",
+        "station_name": "Al Bat'ha",
+        "NPM_Readiness": 0.57767,
+        "NPM_Rank": 3
+      }
+    ],
+    "Bottom_3_NPM": [
+      {
+        "station_id": "RUH_57",
+        "station_name": "King Fahad Stadium",
+        "NPM_Readiness": 0.11805,
+        "NPM_Rank": 83
+      },
+      {
+        "station_id": "RUH_47",
+        "station_name": "Jeddah Road",
+        "NPM_Readiness": 0.12745,
+        "NPM_Rank": 82
+      },
+      {
+        "station_id": "RUH_74",
+        "station_name": "SAB Bank",
+        "NPM_Readiness": 0.1444,
+        "NPM_Rank": 81
+      }
+    ]
+  }
+}

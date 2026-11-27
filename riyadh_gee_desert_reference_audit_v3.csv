@@ -1,0 +1,2 @@
+system:index,annulus_inner_km,annulus_outer_km,elev_max_m,elev_min_m,ref_landsat_morning_mean_c,ref_landsat_morning_sd_c,ref_landsat_valid_pixels_100m,ref_modis_afternoon_mean_c,ref_modis_afternoon_sd_c,ref_modis_night_mean_c,ref_modis_night_sd_c,ref_modis_valid_pixels_1km,.geo
+0,15,25,698.0,557.0000000000002,54.447277562700215,2.1884777020977344,150682,54.08108905805195,1.0405269212207984,26.193715905748416,1.2442201455957296,1921,"{""type"":""MultiPoint"",""coordinates"":[]}"
