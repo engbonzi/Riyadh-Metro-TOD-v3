@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Script 01b: Topological Intersection Consolidation (15 m, Boeing 2020) &
-GEE-Safe Shapefile ZIP Packaging (v3)
+GEE-Safe Shapefile ZIP Packaging
 """
 
 from pathlib import Path
@@ -18,12 +18,12 @@ from scipy.spatial import cKDTree
 from shapely.geometry import Point
 
 BASE_DIR = Path(__file__).resolve().parent
-OUT_DIR = BASE_DIR / "outputs_v3"
-CACHE_GRAPH = OUT_DIR / "cache" / "riyadh_walk_network_utm38n_v3.graphml"
-VOR_UTM_PATH = OUT_DIR / "riyadh_voronoi_83_catchments_utm38n_v3.geojson"
-VOR_WGS_PATH = OUT_DIR / "riyadh_voronoi_83_catchments_wgs84_v3.geojson"
-RINGS_WGS_PATH = OUT_DIR / "riyadh_rings_0_400_800_wgs84_v3.geojson"
-OSM_CSV_PATH = OUT_DIR / "riyadh_osm_network_v3.csv"
+OUT_DIR = BASE_DIR / "outputs"
+CACHE_GRAPH = OUT_DIR / "cache" / "riyadh_walk_network_utm38n.graphml"
+VOR_UTM_PATH = OUT_DIR / "riyadh_voronoi_83_catchments_utm38n.geojson"
+VOR_WGS_PATH = OUT_DIR / "riyadh_voronoi_83_catchments_wgs84.geojson"
+RINGS_WGS_PATH = OUT_DIR / "riyadh_rings_0_400_800_wgs84.geojson"
+OSM_CSV_PATH = OUT_DIR / "riyadh_osm_network.csv"
 GEE_DIR = OUT_DIR / "gee_upload"
 
 CONSOLIDATION_TOL_M = 15.0  # Intersection merge tolerance (Boeing, 2020)
@@ -154,15 +154,15 @@ def pack_gee_shapefiles() -> None:
     v = gpd.read_file(VOR_WGS_PATH)[v_cols].rename(
         columns={"exclusive_area_sqkm": "area_sqkm"}
     )
-    v.to_file(GEE_DIR / "riyadh_voronoi_83_v3.shp")
+    v.to_file(GEE_DIR / "riyadh_voronoi_83.shp")
 
     r_cols = ["ring_id", "station_id", "ring", "ring_area_sqkm", "geometry"]
     r = gpd.read_file(RINGS_WGS_PATH)[r_cols].rename(
         columns={"ring_area_sqkm": "area_sqkm"}
     )
-    r.to_file(GEE_DIR / "riyadh_rings_164_v3.shp")
+    r.to_file(GEE_DIR / "riyadh_rings_164.shp")
 
-    for stem in ["riyadh_voronoi_83_v3", "riyadh_rings_164_v3"]:
+    for stem in ["riyadh_voronoi_83", "riyadh_rings_164"]:
         zip_path = GEE_DIR / f"{stem}.zip"
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for f in GEE_DIR.glob(f"{stem}.*"):

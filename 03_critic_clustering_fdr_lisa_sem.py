@@ -3,7 +3,7 @@
 """
 Script 03: Riyadh Metro (N = 83) CRITIC Weighting, Thermally Independent NPM Readiness,
 2x2 Policy Quadrant vs. K-Means Stability Audit, Two-Tailed BH-FDR LISA, and
-Unconstrained ML-SEM Diurnal Thermal Econometrics (v3)
+Unconstrained ML-SEM Diurnal Thermal Econometrics
 
 Target Journal: Sustainable Cities and Society (Elsevier)
 Environment: Windows 11 Pro | Python 3.11
@@ -52,7 +52,7 @@ warnings.filterwarnings("ignore")
 # 1. PATHS & REPRODUCIBILITY SETTINGS
 # =============================================================================
 BASE_DIR = Path(__file__).resolve().parent
-OUT_DIR = BASE_DIR / "outputs_v3"
+OUT_DIR = BASE_DIR / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 RANDOM_SEED = 42
@@ -64,7 +64,7 @@ AIRPORT_IDS = ["RUH_06", "RUH_07", "RUH_08"]
 
 
 def resolve_input_file(filename: str) -> Path:
-    """Locate input CSV/GeoJSON in outputs_v3/ or scripts root."""
+    """Locate input CSV/GeoJSON in outputs/ or scripts root."""
     candidates = [
         OUT_DIR / filename,
         BASE_DIR / filename,
@@ -114,11 +114,11 @@ ALL_ATOPI_INDICATORS = NPM_INDICATORS + MICROCLIMATE_INDICATORS
 # =============================================================================
 # 3. DATA LOADING & ANTI-CORRUPTION PHYSICS VERIFICATION
 # =============================================================================
-def load_and_merge_v3_datasets() -> Tuple[pd.DataFrame, pd.DataFrame, gpd.GeoDataFrame]:
-    osm_path = resolve_input_file("riyadh_osm_network_v3.csv")
-    gee_catch_path = resolve_input_file("riyadh_gee_catchments_83_v3.csv")
-    gee_rings_path = resolve_input_file("riyadh_gee_rings_164_v3.csv")
-    vor_path = resolve_input_file("riyadh_voronoi_83_catchments_utm38n_v3.geojson")
+def load_and_merge_datasets() -> Tuple[pd.DataFrame, pd.DataFrame, gpd.GeoDataFrame]:
+    osm_path = resolve_input_file("riyadh_osm_network.csv")
+    gee_catch_path = resolve_input_file("riyadh_gee_catchments_83.csv")
+    gee_rings_path = resolve_input_file("riyadh_gee_rings_164.csv")
+    vor_path = resolve_input_file("riyadh_voronoi_83_catchments_utm38n.geojson")
 
     osm = pd.read_csv(osm_path)
     gee = pd.read_csv(gee_catch_path)
@@ -160,10 +160,10 @@ def load_and_merge_v3_datasets() -> Tuple[pd.DataFrame, pd.DataFrame, gpd.GeoDat
 
 def run_data_integrity_and_physics_audit(df: pd.DataFrame) -> dict:
     """
-    Hard anti-corruption check ensuring the v2 MODIS quadratic smoothing artifact
-    and GHSL scaling bugs are completely eliminated.
+    Hard anti-corruption check ensuring no MODIS quadratic smoothing artifact
+    or GHSL scaling error is present.
     """
-    print("\n[AUDIT 1/5] Running anti-corruption & physical plausibility checks on v3 GEE data...")
+    print("\n[AUDIT 1/5] Running anti-corruption & physical plausibility checks on GEE data...")
     x = (df["x_utm"].to_numpy(dtype=float) - df["x_utm"].mean()) / df["x_utm"].std()
     y = (df["y_utm"].to_numpy(dtype=float) - df["y_utm"].mean()) / df["y_utm"].std()
     X_quad = np.column_stack([np.ones(len(df)), x, y, x**2, x * y, y**2])
@@ -498,7 +498,7 @@ def run_typology_and_clustering_audit(df: pd.DataFrame) -> Tuple[pd.DataFrame, p
                 best_sil = sil
                 best_k = k
 
-        # Evaluate k=3 specifically (for direct comparison to v2) AND optimal k
+        # Evaluate k=3 specifically AND optimal k
         km_opt = KMeans(n_clusters=best_k, n_init=100, random_state=RANDOM_SEED)
         lbl_opt = km_opt.fit_predict(X_z)
         sil_samples = silhouette_samples(X_z, lbl_opt)
@@ -1105,15 +1105,15 @@ def run_diurnal_spatial_econometrics(
 # =============================================================================
 def build_complete_data_dictionary(df: pd.DataFrame) -> pd.DataFrame:
     meta_map = {
-        "station_id": ("Identifier", "Code (RUH_01-RUH_83)", "RCRC / OSM v3", "Unique deterministic station complex identifier."),
+        "station_id": ("Identifier", "Code (RUH_01-RUH_83)", "RCRC / OSM", "Unique deterministic station complex identifier."),
         "station_name": ("Identifier", "Text", "RCRC Official Roster", "Official English name of the operational Riyadh Metro station complex."),
         "lines_served": ("Identifier", "Semicolon-delimited", "RCRC Official Roster", "Operational Riyadh Metro lines intersecting the station complex (L1-L6)."),
         "lon": ("Geometry", "Decimal degrees (WGS84)", "OSM / RCRC Verified", "Station complex longitude in EPSG:4326."),
         "lat": ("Geometry", "Decimal degrees (WGS84)", "OSM / RCRC Verified", "Station complex latitude in EPSG:4326."),
         "x_utm": ("Geometry", "Meters (EPSG:32638)", "Projected UTM 38N", "Station Easting in WGS84 / UTM Zone 38N."),
         "y_utm": ("Geometry", "Meters (EPSG:32638)", "Projected UTM 38N", "Station Northing in WGS84 / UTM Zone 38N."),
-        "exclusive_area_sqkm": ("Geometry", "km^2", "OSM Network Voronoi v3", "Exclusive non-overlapping 800 m network Voronoi catchment area (0% pairwise overlap, <=800 m cap)."),
-        "indep_800m_area_sqkm": ("Geometry", "km^2", "OSM Walkshed v3", "Independent 800 m pedestrian walkshed area prior to Voronoi partitioning."),
+        "exclusive_area_sqkm": ("Geometry", "km^2", "OSM Network Voronoi", "Exclusive non-overlapping 800 m network Voronoi catchment area (0% pairwise overlap, <=800 m cap)."),
+        "indep_800m_area_sqkm": ("Geometry", "km^2", "OSM Walkshed", "Independent 800 m pedestrian walkshed area prior to Voronoi partitioning."),
         "max_radial_extent_m": ("Geometry Audit", "Meters", "Script 01 Audit", "Maximum Euclidean distance from station coordinate to catchment boundary (strictly <=800.0 m)."),
         "station_to_poly_dist_m": ("Geometry Audit", "Meters", "Script 01 Audit", "Distance from station point to catchment polygon (strictly 0.0 m for all 83 stations)."),
         "raw_osm_snap_dist_m": ("Geometry Audit", "Meters", "Script 01 Audit", "Euclidean distance from station entrance to nearest OSM pedestrian node prior to multi-component stitching."),
@@ -1122,9 +1122,9 @@ def build_complete_data_dictionary(df: pd.DataFrame) -> pd.DataFrame:
         "node_lines_count": ("Node", "Count (1-3)", "RCRC Official Roster", "Number of intersecting metro lines served by the station complex."),
         "node_rail_closeness": ("Node", "km^-1", "6-Line Rail Graph", "Distance-weighted closeness centrality across the 83-node Riyadh Metro rail graph."),
         "node_feeder_bus_count": ("Node", "Count", "OSM Bus Stops", "Count of non-rail feeder bus stops strictly within the exclusive Voronoi catchment."),
-        "true_ped_shed_ratio": ("Node", "Ratio (0-1)", "OSM Walkshed v3", "Independent 800 m walkable area divided by theoretical 800 m circle area (2.0106 km^2)."),
+        "true_ped_shed_ratio": ("Node", "Ratio (0-1)", "OSM Walkshed", "Independent 800 m walkable area divided by theoretical 800 m circle area (2.0106 km^2)."),
         "poi_count_raw": ("Place", "Count", "OSM Classified POIs", "Raw count of functional POIs across 6 urban activity categories inside exclusive catchment."),
-        "place_poi_density": ("Place", "POIs / km^2", "OSM / Voronoi v3", "Functional POI count divided by exclusive catchment area."),
+        "place_poi_density": ("Place", "POIs / km^2", "OSM / Voronoi", "Functional POI count divided by exclusive catchment area."),
         "place_landuse_entropy_raw": ("Place", "Index (0-1)", "OSM Classified POIs", "Normalized 6-class Shannon entropy: -sum(p_i * ln(p_i)) / ln(6)."),
         "low_poi_flag_lt5": ("Data Quality Flag", "Binary (0/1)", "Script 01 Audit", "Indicator equal to 1 if station catchment contains fewer than 5 OSM POIs."),
         "morph_intersec_density_raw": ("Morphology Audit", "Intersections / km^2", "OSM Unconsolidated", "Raw unconsolidated pedestrian node (deg>=3) density prior to 15 m intersection merging."),
@@ -1229,10 +1229,10 @@ def build_complete_data_dictionary(df: pd.DataFrame) -> pd.DataFrame:
 # =============================================================================
 def main() -> None:
     print("=" * 80)
-    print("RIYADH METRO v3 PIPELINE -- SCRIPT 03: CRITIC, TYPOLOGY, LISA-FDR & ML-SEM")
+    print("RIYADH METRO PIPELINE -- SCRIPT 03: CRITIC, TYPOLOGY, LISA-FDR & ML-SEM")
     print("=" * 80)
 
-    df, rings, vor = load_and_merge_v3_datasets()
+    df, rings, vor = load_and_merge_datasets()
     physics_audit = run_data_integrity_and_physics_audit(df)
 
     # ---- Step 1: Dimension sub-scores & Thermally Independent NPM vs. Descriptive ATOPI ----
@@ -1329,29 +1329,29 @@ def main() -> None:
     dd_df = build_complete_data_dictionary(df)
 
     # Save master CSV + GeoJSON (enriched for Script 04 mapping)
-    master_csv = OUT_DIR / "riyadh_tod_83_replication_v3.csv"
+    master_csv = OUT_DIR / "riyadh_tod_83_replication.csv"
     df.to_csv(master_csv, index=False, encoding="utf-8-sig")
     vor_enriched = vor[["station_id", "geometry"]].merge(df, on="station_id", how="inner")
-    vor_enriched.to_file(OUT_DIR / "riyadh_tod_83_enriched_utm38n_v3.geojson", driver="GeoJSON")
+    vor_enriched.to_file(OUT_DIR / "riyadh_tod_83_enriched_utm38n.geojson", driver="GeoJSON")
 
     # Save all 8 tables as individual CSVs (Table 7 = Subset SEM Sensitivity; Table 8 = Top 10 / Bottom 10)
     tables = {
-        "Table_1_Descriptive_Stats_v3": tbl1,
-        "Table_2_CRITIC_Weights_and_Variance_Shares_v3": tbl2,
-        "Table_3_Weighting_Sensitivity_Dirichlet_LOO_v3": tbl3,
-        "Table_4_Typology_Quadrant_and_Cluster_Audit_v3": tbl4,
-        "Table_5_Global_Moran_and_LISA_FDR_Sensitivity_v3": tbl5,
-        "Table_6_Diurnal_OLS_vs_ML_SEM_v3": tbl6,
-        "Table_7_Subset_SEM_Sensitivity_N83_N80_N79_v3": tbl7_sub,
-        "Table_8_Top10_Bottom10_Stations_v3": tbl8,
+        "Table_1_Descriptive_Stats": tbl1,
+        "Table_2_CRITIC_Weights_and_Variance_Shares": tbl2,
+        "Table_3_Weighting_Sensitivity_Dirichlet_LOO": tbl3,
+        "Table_4_Typology_Quadrant_and_Cluster_Audit": tbl4,
+        "Table_5_Global_Moran_and_LISA_FDR_Sensitivity": tbl5,
+        "Table_6_Diurnal_OLS_vs_ML_SEM": tbl6,
+        "Table_7_Subset_SEM_Sensitivity_N83_N80_N79": tbl7_sub,
+        "Table_8_Top10_Bottom10_Stations": tbl8,
     }
     for name, tdf in tables.items():
         tdf.to_csv(OUT_DIR / f"{name}.csv", index=False, encoding="utf-8-sig")
 
-    dd_df.to_csv(OUT_DIR / "data_dictionary_v3.csv", index=False, encoding="utf-8-sig")
+    dd_df.to_csv(OUT_DIR / "data_dictionary.csv", index=False, encoding="utf-8-sig")
 
     # Consolidated Excel Workbook
-    xlsx_path = OUT_DIR / "Riyadh_Metro_TOD_All_Tables_v3.xlsx"
+    xlsx_path = OUT_DIR / "Riyadh_Metro_TOD_All_Tables.xlsx"
     with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
         tbl1.to_excel(writer, sheet_name="T1_Descriptive", index=False)
         tbl2.to_excel(writer, sheet_name="T2_CRITIC_Weights", index=False)
@@ -1417,7 +1417,7 @@ def main() -> None:
             "Bottom_3_NPM": df.nlargest(3, "NPM_Rank")[["station_id", "station_name", "NPM_Readiness", "NPM_Rank"]].to_dict(orient="records"),
         },
     }
-    json_path = OUT_DIR / "manuscript_verified_numbers_v3.json"
+    json_path = OUT_DIR / "manuscript_verified_numbers.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(verified_json, f, indent=2)
 

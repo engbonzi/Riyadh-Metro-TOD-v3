@@ -2,19 +2,19 @@
 # -*- coding: utf-8 -*-
 """
 Script 01: Riyadh Metro (N = 83) Pedestrian Network, Non-Overlapping Network Voronoi
-Catchments, Concentric Rings (0-400m / 400-800m), and OSM Node-Place-Morphology Pipeline (v3)
+Catchments, Concentric Rings (0-400m / 400-800m), and OSM Node-Place-Morphology Pipeline
 
 Target Journal: Sustainable Cities and Society (Elsevier)
 Environment: Windows 11 Pro | Python 3.11
 Dependencies: osmnx, geopandas, networkx, shapely, scipy, numpy, pandas
 
-Key v3 Engineering Fixes over v2:
+Key engineering features:
 1. Retains gated/elevated pedestrian precincts (e.g., KAFD RUH_53) instead of truncating
    to the single global LCC, bridging disconnected walkway components within 45 m.
 2. Injects exact station coordinates as origin nodes linked to all pedestrian components
-   within 180 m, eliminating the 156.69 m KAFD snap error and guaranteeing 0.0 m distance
-   from every station to its catchment polygon (fixing Salahaddin & Western Station).
-3. Enforces strict 800.0 m Euclidean radial clipping (fixing Ishbiliyah 1,876.8 m overshoot).
+   within 180 m, guaranteeing 0.0 m distance from every station to its
+   catchment polygon.
+3. Enforces strict 800.0 m Euclidean radial clipping.
 4. Enforces deterministic 0.00% pairwise overlap, 0 MultiPolygons, and 0 detached slivers.
 5. Exports UTM Zone 38N (EPSG:32638) and WGS84 (EPSG:4326, ready for GEE Asset upload)
    GeoJSON layers for both the 83 exclusive catchments and 0-400m / 400-800m rings,
@@ -47,8 +47,8 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # 1. CONFIGURATION & REPRODUCIBILITY CONSTANTS
 # =============================================================================
 BASE_DIR = Path(__file__).resolve().parent
-INPUT_STATIONS_CSV = BASE_DIR / "riyadh_osm_network_v2.csv"  # Verified 83 station coordinates & lines
-OUT_DIR = BASE_DIR / "outputs_v3"
+INPUT_STATIONS_CSV = BASE_DIR / "riyadh_station_roster.csv"  # Verified 83 station coordinates & lines
+OUT_DIR = BASE_DIR / "outputs"
 CACHE_DIR = OUT_DIR / "cache"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -142,7 +142,7 @@ def load_verified_stations(csv_path: Path) -> gpd.GeoDataFrame:
     if not csv_path.exists():
         raise FileNotFoundError(
             f"Input station roster not found at {csv_path}. "
-            "Place riyadh_osm_network_v2.csv in the same directory as this script."
+            "Place riyadh_station_roster.csv in the same directory as this script."
         )
     df = pd.read_csv(csv_path)
     required = ["station_id", "station_name", "lines_served", "lon", "lat"]
@@ -228,7 +228,7 @@ def fetch_or_load_pedestrian_graph(stations_utm: gpd.GeoDataFrame) -> nx.MultiDi
     with retain_all=True so gated/elevated pedestrian precincts (KAFD, KSU, PNU) are preserved.
     Caches locally as GraphML for deterministic reruns.
     """
-    cache_file = CACHE_DIR / "riyadh_walk_network_utm38n_v3.graphml"
+    cache_file = CACHE_DIR / "riyadh_walk_network_utm38n.graphml"
     if cache_file.exists():
         print(f"[INFO] Loading cached pedestrian network from {cache_file}")
         G_proj = ox.load_graphml(cache_file)
@@ -672,8 +672,8 @@ def build_walksheds_and_voronoi(
 
 def fetch_or_load_osm_features(stations_utm: gpd.GeoDataFrame) -> Tuple[gpd.GeoDataFrame, gpd.GeoDataFrame]:
     """Download and cache Riyadh feeder bus stops and POIs from OSM."""
-    bus_cache = CACHE_DIR / "riyadh_bus_stops_utm38n_v3.gpkg"
-    poi_cache = CACHE_DIR / "riyadh_pois_utm38n_v3.gpkg"
+    bus_cache = CACHE_DIR / "riyadh_bus_stops_utm38n.gpkg"
+    poi_cache = CACHE_DIR / "riyadh_pois_utm38n.gpkg"
 
     study_poly_utm = stations_utm.geometry.unary_union.convex_hull.buffer(1500.0)
     study_poly_wgs = gpd.GeoSeries([study_poly_utm], crs=CRS_UTM38N).to_crs(CRS_WGS84).iloc[0]
@@ -870,7 +870,7 @@ def run_geometric_integrity_audit(
     """
     Execute hard assertions guaranteeing zero geometric defects before exporting to GEE.
     """
-    print("\n[AUDIT] Running strict v3 geometric integrity assertions...")
+    print("\n[AUDIT] Running strict geometric integrity assertions...")
     n_stations = len(vor_gdf)
     geom_types = vor_gdf.geometry.geom_type.value_counts().to_dict()
     n_multipoly = int((vor_gdf.geometry.geom_type != "Polygon").sum())
@@ -959,19 +959,19 @@ def run_geometric_integrity_audit(
 # =============================================================================
 def main() -> None:
     print("=" * 80)
-    print("RIYADH METRO v3 PIPELINE — SCRIPT 01: OSM PEDESTRIAN NETWORK & VORONOI CATCHMENTS")
+    print("RIYADH METRO PIPELINE — SCRIPT 01: OSM PEDESTRIAN NETWORK & VORONOI CATCHMENTS")
     print("=" * 80)
 
     # 1. Load verified 83 stations
     stations_utm = load_verified_stations(INPUT_STATIONS_CSV)
 
-    # 2. Reconstruct 6-line metro rail graph and audit closeness centrality against v2
+    # 2. Reconstruct 6-line metro rail graph and audit closeness centrality against any roster-supplied values
     rail_closeness_rebuilt = build_rail_graph_and_closeness(stations_utm)
     stations_utm["node_rail_closeness_rebuilt"] = rail_closeness_rebuilt.round(6)
     if "node_rail_closeness" in stations_utm.columns:
         corr = float(stations_utm["node_rail_closeness"].corr(stations_utm["node_rail_closeness_rebuilt"]))
         mae = float((stations_utm["node_rail_closeness"] - stations_utm["node_rail_closeness_rebuilt"]).abs().mean())
-        print(f"[AUDIT] Rail closeness parity (rebuilt vs v2): Pearson r = {corr:.4f}, MAE = {mae:.5f}")
+        print(f"[AUDIT] Rail closeness parity (rebuilt vs roster): Pearson r = {corr:.4f}, MAE = {mae:.5f}")
     else:
         stations_utm["node_rail_closeness"] = stations_utm["node_rail_closeness_rebuilt"]
 
@@ -989,7 +989,7 @@ def main() -> None:
     # 6. Run hard geometric integrity assertions
     audit_report = run_geometric_integrity_audit(stations_utm, vor_gdf, rings_gdf)
 
-    # 7. Assemble final v3 OSM network table (83 rows)
+    # 7. Assemble final OSM network table (83 rows)
     snap_df = pd.DataFrame.from_dict(snap_diag, orient="index").reset_index().rename(columns={"index": "station_id"})
     final_df = (
         stations_utm[
@@ -1015,14 +1015,14 @@ def main() -> None:
         .reset_index(drop=True)
     )
 
-    # 8. Export all v3 artifacts
-    csv_out = OUT_DIR / "riyadh_osm_network_v3.csv"
-    vor_utm_out = OUT_DIR / "riyadh_voronoi_83_catchments_utm38n_v3.geojson"
-    vor_wgs_out = OUT_DIR / "riyadh_voronoi_83_catchments_wgs84_v3.geojson"
-    rings_utm_out = OUT_DIR / "riyadh_rings_0_400_800_utm38n_v3.geojson"
-    rings_wgs_out = OUT_DIR / "riyadh_rings_0_400_800_wgs84_v3.geojson"
-    excl_out = OUT_DIR / "excluded_stations_audit_v3.csv"
-    audit_out = OUT_DIR / "geometry_audit_report_v3.json"
+    # 8. Export all artifacts
+    csv_out = OUT_DIR / "riyadh_osm_network.csv"
+    vor_utm_out = OUT_DIR / "riyadh_voronoi_83_catchments_utm38n.geojson"
+    vor_wgs_out = OUT_DIR / "riyadh_voronoi_83_catchments_wgs84.geojson"
+    rings_utm_out = OUT_DIR / "riyadh_rings_0_400_800_utm38n.geojson"
+    rings_wgs_out = OUT_DIR / "riyadh_rings_0_400_800_wgs84.geojson"
+    excl_out = OUT_DIR / "excluded_stations_audit.csv"
+    audit_out = OUT_DIR / "geometry_audit_report.json"
 
     final_df.to_csv(csv_out, index=False, encoding="utf-8-sig")
     vor_gdf.to_file(vor_utm_out, driver="GeoJSON")

@@ -3,7 +3,7 @@
 """
 Script 05: Crossref DOI Verification, Foundational Methodological BibTeX/RIS Builder,
 PDF Type-3 Font Audit, DOCX Orphan-Image & Blinding Leak Scanner, and
-Manuscript-vs-JSON Numerical Consistency Checker (v3)
+Manuscript-vs-JSON Numerical Consistency Checker
 
 Target Journal: Sustainable Cities and Society (Elsevier)
 Environment: Windows 11 Pro | Python 3.11
@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -28,7 +29,7 @@ from typing import List, Tuple
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
-OUT_DIR = BASE_DIR / "outputs_v3"
+OUT_DIR = BASE_DIR / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # =============================================================================
@@ -122,7 +123,7 @@ BLINDING_FORBIDDEN_TOKENS = [
     t.strip() for t in os.environ.get("BLIND_TOKENS", "").split(",") if t.strip()
 ]
 
-STALE_V2_NUMBERS = [
+STALE_NUMBERS = [
     "0.0875",
     "156.69",
     "0.0900",
@@ -169,7 +170,7 @@ def verify_doi_crossref(doi: str, local_title: str, local_year: str, local_autho
     url = f"https://api.crossref.org/works/{urllib.parse.quote(doi_clean)}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "RiyadhMetroTODv3Audit/1.0 (mailto:research.audit@example.org)"},
+        headers={"User-Agent": "RiyadhMetroTODAudit/1.0 (mailto:research.audit@example.org)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -292,19 +293,16 @@ def entries_to_ris(entries: List[dict]) -> str:
 
 
 def run_bibliography_upgrade_and_audit(bib_input: Path | None, skip_crossref: bool) -> dict:
-    print("\n[AUDIT 1/4] Upgrading bibliography with 7 foundational references & verifying DOIs...")
+    print("\n[AUDIT 1/5] Upgrading bibliography with 7 foundational references & verifying DOIs...")
     if bib_input is None or not bib_input.exists():
-        for p in [
-            BASE_DIR / "Riyadh_TOD_67_Verified_Refs_v2.bib",
-            BASE_DIR.parent / "Riyadh_TOD_67_Verified_Refs_v2.bib",
-            OUT_DIR / "Riyadh_TOD_67_Verified_Refs_v2.bib",
-        ]:
-            if p.exists():
-                bib_input = p
+        for folder in [OUT_DIR, BASE_DIR, BASE_DIR.parent]:
+            matches = sorted(folder.glob("Riyadh_TOD_*_Verified_Refs.bib"))
+            if matches:
+                bib_input = matches[-1]
                 break
 
     if bib_input is None or not bib_input.exists():
-        print("  [WARN] Riyadh_TOD_67_Verified_Refs_v2.bib not found; exporting foundational refs only.")
+        print("  [WARN] No Riyadh_TOD_*_Verified_Refs.bib found; exporting foundational refs only.")
         base_entries = []
     else:
         base_entries = parse_bibtex_entries(bib_input.read_text(encoding="utf-8", errors="ignore"))
@@ -325,8 +323,8 @@ def run_bibliography_upgrade_and_audit(bib_input: Path | None, skip_crossref: bo
 
     merged.sort(key=lambda e: e["key"].lower())
 
-    bib_out = OUT_DIR / f"Riyadh_TOD_{len(merged)}_Verified_Refs_v3.bib"
-    ris_out = OUT_DIR / f"Riyadh_TOD_{len(merged)}_Verified_Refs_v3.ris"
+    bib_out = OUT_DIR / f"Riyadh_TOD_{len(merged)}_Verified_Refs.bib"
+    ris_out = OUT_DIR / f"Riyadh_TOD_{len(merged)}_Verified_Refs.ris"
     bib_out.write_text("\n\n".join(e["raw"] for e in merged) + "\n", encoding="utf-8")
     ris_out.write_text(entries_to_ris(merged), encoding="utf-8")
     print(f"  [SAVED] {bib_out.name} ({len(merged)} entries) & {ris_out.name}")
@@ -356,7 +354,7 @@ def run_bibliography_upgrade_and_audit(bib_input: Path | None, skip_crossref: bo
             audit_rows.append(res)
 
         audit_df = pd.DataFrame(audit_rows)
-        audit_csv = OUT_DIR / "doi_crossref_audit_v3.csv"
+        audit_csv = OUT_DIR / "doi_crossref_audit.csv"
         audit_df.to_csv(audit_csv, index=False, encoding="utf-8-sig")
         counts = audit_df["audit_status"].value_counts().to_dict()
         print(f"  [CROSSREF SUMMARY] {counts} -> saved to {audit_csv.name}")
@@ -369,11 +367,11 @@ def run_bibliography_upgrade_and_audit(bib_input: Path | None, skip_crossref: bo
 # 3. PDF TYPE-3 FONT AUDIT
 # =============================================================================
 def audit_pdf_type3_fonts() -> dict:
-    print("\n[AUDIT 2/4] Scanning generated PDF figures for forbidden Type 3 fonts...")
+    print("\n[AUDIT 2/5] Scanning generated PDF figures for forbidden Type 3 fonts...")
     fig_dir = OUT_DIR / "figures"
     results = {}
     if not fig_dir.exists():
-        print("  [WARN] outputs_v3/figures directory not found yet (run Script 04 first).")
+        print("  [WARN] outputs/figures directory not found yet (run Script 04 first).")
         return results
 
     for pdf_path in sorted(fig_dir.glob("*.pdf")):
@@ -476,20 +474,20 @@ def audit_submission_documents(
     cover_path: Path | None,
     clean_docx: bool,
 ) -> dict:
-    print("\n[AUDIT 3/4] Auditing DOCX submission files (Orphan Images, Blinding, Highlights, Cover)...")
+    print("\n[AUDIT 3/5] Auditing DOCX submission files (Orphan Images, Blinding, Highlights, Cover)...")
     report = {}
 
     if manuscript_path and manuscript_path.exists():
         txt, _, orphans, blind_hits = extract_docx_text(manuscript_path)
-        stale_hits = [s for s in STALE_V2_NUMBERS if s.lower() in txt.lower()]
+        stale_hits = [s for s in STALE_NUMBERS if s.lower() in txt.lower()]
         report["manuscript"] = {
             "file": str(manuscript_path),
             "orphan_media_count": len(orphans),
             "orphan_media_files": orphans,
             "blinding_leak_tokens": blind_hits,
-            "stale_v2_number_hits": stale_hits,
+            "stale_number_hits": stale_hits,
         }
-        print(f"  Manuscript ({manuscript_path.name}): orphans={len(orphans)}, blinding_leaks={blind_hits}, stale_v2_hits={stale_hits}")
+        print(f"  Manuscript ({manuscript_path.name}): orphans={len(orphans)}, blinding_leaks={blind_hits}, stale_hits={stale_hits}")
         if clean_docx and (orphans or blind_hits):
             cleaned = clean_docx_orphan_media_and_metadata(manuscript_path)
             print(f"  [CLEANED] Sanitized DOCX written to: {cleaned}")
@@ -529,10 +527,10 @@ def audit_submission_documents(
 # 5. VERIFIED JSON CONSISTENCY SUMMARY
 # =============================================================================
 def audit_verified_json_completeness() -> dict:
-    print("\n[AUDIT 4/4] Verifying manuscript_verified_numbers_v3.json completeness...")
-    json_path = OUT_DIR / "manuscript_verified_numbers_v3.json"
+    print("\n[AUDIT 4/5] Verifying manuscript_verified_numbers.json completeness...")
+    json_path = OUT_DIR / "manuscript_verified_numbers.json"
     if not json_path.exists():
-        print("  [WARN] manuscript_verified_numbers_v3.json not found (run Script 03 first).")
+        print("  [WARN] manuscript_verified_numbers.json not found (run Script 03 first).")
         return {"status": "MISSING"}
 
     with open(json_path, "r", encoding="utf-8") as f:
@@ -550,18 +548,128 @@ def audit_verified_json_completeness() -> dict:
     return {"status": "VERIFIED", "kafd_npm_rank": kafd["NPM_Rank"], "max_vif": econ["vif_audit"]["max_vif_after_pruning"]}
 
 
+
+# =============================================================================
+# 6. CLEAN-BUNDLE AUDIT (filename/text hygiene, anonymity, abstract, declarations)
+# =============================================================================
+WHITELIST_URL = "https://anonymous.4open.science/r/Riyadh-Metro-TOD-v3-8BCC/"
+_WHITELIST_RE = re.compile(re.escape(WHITELIST_URL.rstrip("/")) + "/?")
+_VERSION_RE = re.compile(r"(?<![A-Za-z0-9])v" + r"3(?![0-9])|version " + r"3", re.IGNORECASE)
+_LOCAL_PATH_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:(?:\\|/(?!/))")
+_PLAIN_TEXT_SUFFIXES = {".py", ".js", ".md", ".csv", ".json", ".bib", ".ris", ".txt", ".geojson"}
+_OFFICE_SUFFIXES = {".docx", ".xlsx"}
+_REQUIRED_DECLARATIONS = (
+    "Declaration of Competing Interest",
+    "Funding",
+    "Data and Code Availability",
+    "Declaration of Generative AI",
+)
+_FORBIDDEN_BLINDED_HEADINGS = ("CRediT", "Acknowledg")
+
+
+def _file_text(fp: Path) -> str:
+    suffix = fp.suffix.lower()
+    if suffix in _PLAIN_TEXT_SUFFIXES:
+        return fp.read_text(encoding="utf-8", errors="ignore")
+    if suffix in _OFFICE_SUFFIXES:
+        with zipfile.ZipFile(fp) as zf:
+            raw = "\n".join(
+                zf.read(n).decode("utf-8", errors="ignore")
+                for n in zf.namelist()
+                if n.endswith((".xml", ".rels"))
+            )
+        if suffix == ".xlsx":
+            # Exclude OOXML cell-coordinate attributes (e.g., r="A1")
+            raw = re.sub(r'\b(?:r|ref|sqref)="[A-Z]+\d+(?::[A-Z]+\d+)?"', "", raw)
+        return raw
+    return ""
+
+
+def audit_clean_bundle(bundle_dir: Path) -> dict:
+    print("\n[AUDIT 5/5] Auditing clean submission bundle (names, text, anonymity, declarations)...")
+    version_hits, path_hits, pii_hits = [], [], []
+    n_files = 0
+    folders = [d for d in sorted(bundle_dir.iterdir()) if d.is_dir() and d.name[:2] in {"01", "02", "03", "04"}]
+    for folder in folders:
+        for fp in sorted(folder.rglob("*")):
+            if not fp.is_file() or ".git" in fp.parts:
+                continue
+            n_files += 1
+            rel = str(fp.relative_to(bundle_dir))
+            if _VERSION_RE.search(fp.name):
+                version_hits.append((rel, "FILENAME"))
+            txt = _WHITELIST_RE.sub("", _file_text(fp))
+            if not txt:
+                continue
+            for m in _VERSION_RE.finditer(txt):
+                version_hits.append((rel, txt[max(0, m.start() - 25):m.end() + 25].replace("\n", " ")))
+                break
+            is_blinded = folder.name.startswith(("02", "03", "04")) or fp.name in {"Blinded_Manuscript.docx", "Highlights.docx"}
+            if is_blinded:
+                m = _LOCAL_PATH_RE.search(txt)
+                if m:
+                    path_hits.append((rel, txt[max(0, m.start() - 10):m.end() + 30].replace("\n", " ")))
+                for tok in BLINDING_FORBIDDEN_TOKENS:
+                    single_word = tok.isalpha() and len(tok) <= 9
+                    if single_word and (folder.name.startswith("04") or folder.name.startswith("01")):
+                        continue
+                    pattern = rf"\b{re.escape(tok)}\b" if single_word else re.escape(tok)
+                    if re.search(pattern, txt, flags=re.IGNORECASE):
+                        pii_hits.append((rel, tok))
+
+    abstract_words, missing_decl, forbidden_found = None, [], []
+    ms_candidates = list(bundle_dir.glob("01_*/Blinded_Manuscript.docx"))
+    if ms_candidates:
+        _, paras, _, _ = extract_docx_text(ms_candidates[0])
+        for i, p in enumerate(paras):
+            if p.strip().lower() == "abstract" and i + 1 < len(paras):
+                abstract_words = len(paras[i + 1].split())
+                break
+        short = [p.strip() for p in paras if len(p.strip()) < 140]
+        for head in _REQUIRED_DECLARATIONS:
+            if not any(s.lower().startswith(head.lower()) for s in short):
+                missing_decl.append(head)
+        for head in _FORBIDDEN_BLINDED_HEADINGS:
+            if any(s.lower().startswith(head.lower()) for s in short):
+                forbidden_found.append(head)
+
+    passed = (
+        not version_hits and not path_hits and not pii_hits and not missing_decl and not forbidden_found
+        and abstract_words is not None and abstract_words <= 250
+    )
+    print(f"  Files scanned (folders 01-04): {n_files}")
+    print(f"  Version-token hits (excluding whitelisted anonymous URL): {len(version_hits)} {version_hits[:5]}")
+    print(f"  Local-path hits: {len(path_hits)} {path_hits[:5]}")
+    print(f"  PII/project-token hits: {len(pii_hits)} {pii_hits[:5]}")
+    print(f"  Abstract words: {abstract_words} (limit 250)")
+    print(f"  Missing declarations in blinded manuscript: {missing_decl}")
+    print(f"  Forbidden headings in blinded manuscript: {forbidden_found}")
+    print(f"  [{'PASS' if passed else 'FAIL'}] clean-bundle audit")
+    return {
+        "passed": passed,
+        "files_scanned": n_files,
+        "version_token_hits": version_hits,
+        "local_path_hits": path_hits,
+        "pii_hits": pii_hits,
+        "abstract_words": abstract_words,
+        "missing_declarations": missing_decl,
+        "forbidden_blinded_headings": forbidden_found,
+    }
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Riyadh Metro v3 Reference & Submission Package Auditor")
+    parser = argparse.ArgumentParser(description="Riyadh Metro Reference & Submission Package Auditor")
     parser.add_argument("--bib", type=Path, default=None, help="Path to existing .bib file")
-    parser.add_argument("--manuscript", type=Path, default=None, help="Path to Blinded_Manuscript_v3.docx")
-    parser.add_argument("--highlights", type=Path, default=None, help="Path to Highlights_v3.docx")
-    parser.add_argument("--cover", type=Path, default=None, help="Path to Cover_Letter_v3.docx")
+    parser.add_argument("--manuscript", type=Path, default=None, help="Path to Blinded_Manuscript.docx")
+    parser.add_argument("--highlights", type=Path, default=None, help="Path to Highlights.docx")
+    parser.add_argument("--cover", type=Path, default=None, help="Path to Cover_Letter_SCS.docx")
     parser.add_argument("--skip-crossref", action="store_true", help="Skip live Crossref API HTTP verification")
     parser.add_argument("--clean-docx", action="store_true", help="Export sanitized DOCX stripped of orphan media & author metadata")
+    parser.add_argument("--bundle", type=Path, default=None, help="Submission bundle root to audit (folders 01-04)")
     args = parser.parse_args()
 
     print("=" * 80)
-    print("RIYADH METRO v3 PIPELINE -- SCRIPT 05: REFERENCES, FONTS & SUBMISSION AUDIT")
+    print("RIYADH METRO PIPELINE -- SCRIPT 05: REFERENCES, FONTS & SUBMISSION AUDIT")
     print("=" * 80)
 
     full_audit = {
@@ -569,13 +677,16 @@ def main() -> None:
         "pdf_fonts": audit_pdf_type3_fonts(),
         "docx_submission": audit_submission_documents(args.manuscript, args.highlights, args.cover, args.clean_docx),
         "verified_json": audit_verified_json_completeness(),
+        "clean_bundle": audit_clean_bundle(args.bundle) if args.bundle else "NOT_REQUESTED",
     }
 
-    out_report = OUT_DIR / "submission_package_audit_v3.json"
+    out_report = OUT_DIR / "submission_package_audit.json"
     with open(out_report, "w", encoding="utf-8") as f:
         json.dump(full_audit, f, indent=2)
 
     print(f"\n[SUCCESS] Script 05 completed. Master audit report saved to: {out_report}")
+    if args.bundle and not full_audit["clean_bundle"]["passed"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

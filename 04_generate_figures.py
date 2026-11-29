@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 04: Publication-Grade Figures (Fig 1 - Fig 4) for Sustainable Cities and Society (v3)
+Script 04: Publication-Grade Figures (Fig 1 - Fig 4) for Sustainable Cities and Society
 
 Peer-Review M8, M2, N2, N3, N7, N8 & N10 Compliance:
 - Calibrated to 6.55-inch target width (<= 6.60 in printable column on 8.5 x 11 in Letter with 0.95 in margins)
@@ -49,7 +49,7 @@ mpl.rcParams["figure.dpi"] = 300
 mpl.rcParams["savefig.dpi"] = 300
 
 BASE_DIR = Path(__file__).resolve().parent
-OUT_DIR = BASE_DIR / "outputs_v3"
+OUT_DIR = BASE_DIR / "outputs"
 FIG_DIR = OUT_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -295,7 +295,7 @@ def make_figure_1(vor: gpd.GeoDataFrame, df: pd.DataFrame) -> None:
         columnspacing=0.95,
     )
 
-    save_dual(fig, "Fig1_Study_Area_Riyadh_Metro_Catchments_v3")
+    save_dual(fig, "Fig1_Study_Area_Riyadh_Metro_Catchments")
 
 
 # =============================================================================
@@ -411,7 +411,7 @@ def make_figure_2(df: pd.DataFrame, tbl2: pd.DataFrame) -> None:
         columnspacing=0.9,
     )
 
-    save_dual(fig, "Fig2_CRITIC_Weights_and_Quadrant_Profiles_v3")
+    save_dual(fig, "Fig2_CRITIC_Weights_and_Quadrant_Profiles")
 
 
 # =============================================================================
@@ -557,7 +557,7 @@ def make_figure_3(df: pd.DataFrame, tbl6: pd.DataFrame, tbl7: pd.DataFrame) -> N
         columnspacing=0.8,
     )
 
-    save_dual(fig, "Fig3_Diurnal_Thermal_Physics_and_ML_SEM_v3")
+    save_dual(fig, "Fig3_Diurnal_Thermal_Physics_and_ML_SEM")
 
 
 # =============================================================================
@@ -716,19 +716,19 @@ def make_figure_4(vor: gpd.GeoDataFrame, df: pd.DataFrame, verified: dict) -> No
         columnspacing=0.8,
     )
 
-    save_dual(fig, "Fig4_Policy_Quadrant_and_FDR_LISA_v3")
+    save_dual(fig, "Fig4_Policy_Quadrant_and_FDR_LISA")
 
 
 def main() -> None:
     print("=" * 80)
-    print("RIYADH METRO v3 PIPELINE -- SCRIPT 04: 6.6-INCH N10 PUBLICATION FIGURES")
+    print("RIYADH METRO PIPELINE -- SCRIPT 04: 6.6-INCH N10 PUBLICATION FIGURES")
     print("=" * 80)
-    df = pd.read_csv(OUT_DIR / "riyadh_tod_83_replication_v3.csv")
-    vor = gpd.read_file(OUT_DIR / "riyadh_tod_83_enriched_utm38n_v3.geojson")
-    tbl2 = pd.read_csv(OUT_DIR / "Table_2_CRITIC_Weights_and_Variance_Shares_v3.csv")
-    tbl6 = pd.read_csv(OUT_DIR / "Table_6_Diurnal_OLS_vs_ML_SEM_v3.csv")
-    tbl7 = pd.read_csv(OUT_DIR / "Table_7_Subset_SEM_Sensitivity_N83_N80_N79_v3.csv")
-    with open(OUT_DIR / "manuscript_verified_numbers_v3.json", "r", encoding="utf-8") as f:
+    df = pd.read_csv(OUT_DIR / "riyadh_tod_83_replication.csv")
+    vor = gpd.read_file(OUT_DIR / "riyadh_tod_83_enriched_utm38n.geojson")
+    tbl2 = pd.read_csv(OUT_DIR / "Table_2_CRITIC_Weights_and_Variance_Shares.csv")
+    tbl6 = pd.read_csv(OUT_DIR / "Table_6_Diurnal_OLS_vs_ML_SEM.csv")
+    tbl7 = pd.read_csv(OUT_DIR / "Table_7_Subset_SEM_Sensitivity_N83_N80_N79.csv")
+    with open(OUT_DIR / "manuscript_verified_numbers.json", "r", encoding="utf-8") as f:
         verified = json.load(f)
 
     make_figure_1(vor, df)

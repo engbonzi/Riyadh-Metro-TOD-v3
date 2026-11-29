@@ -1,5 +1,5 @@
 ﻿Column_Name,Domain,Unit_or_Scale,Data_Source,Definition_and_Formula,Non_Null_Count,Dtype
-station_id,Identifier,Code (RUH_01-RUH_83),RCRC / OSM v3,Unique deterministic station complex identifier.,83,str
+station_id,Identifier,Code (RUH_01-RUH_83),RCRC / OSM,Unique deterministic station complex identifier.,83,str
 station_name,Identifier,Text,RCRC Official Roster,Official English name of the operational Riyadh Metro station complex.,83,str
 lines_served,Identifier,Semicolon-delimited,RCRC Official Roster,Operational Riyadh Metro lines intersecting the station complex (L1-L6).,83,str
 lon,Geometry,Decimal degrees (WGS84),OSM / RCRC Verified,Station complex longitude in EPSG:4326.,83,float64
@@ -8,9 +8,9 @@ x_utm,Geometry,Meters (EPSG:32638),Projected UTM 38N,Station Easting in WGS84 / 
 y_utm,Geometry,Meters (EPSG:32638),Projected UTM 38N,Station Northing in WGS84 / UTM Zone 38N.,83,float64
 node_lines_count,Node,Count (1-3),RCRC Official Roster,Number of intersecting metro lines served by the station complex.,83,int64
 node_rail_closeness,Node,km^-1,6-Line Rail Graph,Distance-weighted closeness centrality across the 83-node Riyadh Metro rail graph.,83,float64
-exclusive_area_sqkm,Geometry,km^2,OSM Network Voronoi v3,"Exclusive non-overlapping 800 m network Voronoi catchment area (0% pairwise overlap, <=800 m cap).",83,float64
-indep_800m_area_sqkm,Geometry,km^2,OSM Walkshed v3,Independent 800 m pedestrian walkshed area prior to Voronoi partitioning.,83,float64
-true_ped_shed_ratio,Node,Ratio (0-1),OSM Walkshed v3,Independent 800 m walkable area divided by theoretical 800 m circle area (2.0106 km^2).,83,float64
+exclusive_area_sqkm,Geometry,km^2,OSM Network Voronoi,"Exclusive non-overlapping 800 m network Voronoi catchment area (0% pairwise overlap, <=800 m cap).",83,float64
+indep_800m_area_sqkm,Geometry,km^2,OSM Walkshed,Independent 800 m pedestrian walkshed area prior to Voronoi partitioning.,83,float64
+true_ped_shed_ratio,Node,Ratio (0-1),OSM Walkshed,Independent 800 m walkable area divided by theoretical 800 m circle area (2.0106 km^2).,83,float64
 max_radial_extent_m,Geometry Audit,Meters,Script 01 Audit,Maximum Euclidean distance from station coordinate to catchment boundary (strictly <=800.0 m).,83,float64
 station_to_poly_dist_m,Geometry Audit,Meters,Script 01 Audit,Distance from station point to catchment polygon (strictly 0.0 m for all 83 stations).,83,float64
 raw_osm_snap_dist_m,Geometry Audit,Meters,Script 01 Audit,Euclidean distance from station entrance to nearest OSM pedestrian node prior to multi-component stitching.,83,float64
@@ -18,7 +18,7 @@ connected_components_n,Geometry Audit,Count,Script 01 Audit,Number of distinct p
 access_connectors_n,Geometry Audit,Count,Script 01 Audit,Total pedestrian entrance connectors injected from station coordinate to walkable network.,83,int64
 node_feeder_bus_count,Node,Count,OSM Bus Stops,Count of non-rail feeder bus stops strictly within the exclusive Voronoi catchment.,83,int64
 poi_count_raw,Place,Count,OSM Classified POIs,Raw count of functional POIs across 6 urban activity categories inside exclusive catchment.,83,int64
-place_poi_density,Place,POIs / km^2,OSM / Voronoi v3,Functional POI count divided by exclusive catchment area.,83,float64
+place_poi_density,Place,POIs / km^2,OSM / Voronoi,Functional POI count divided by exclusive catchment area.,83,float64
 place_landuse_entropy_raw,Place,Index (0-1),OSM Classified POIs,Normalized 6-class Shannon entropy: -sum(p_i * ln(p_i)) / ln(6).,83,float64
 low_poi_flag_lt5,Data Quality Flag,Binary (0/1),Script 01 Audit,Indicator equal to 1 if station catchment contains fewer than 5 OSM POIs.,83,int64
 morph_ped_infra_share,Morphology,Fraction (0-1),OSM Walk Network,Share of catchment walkable network length tagged as dedicated footway/pedestrian/sidewalk.,83,float64

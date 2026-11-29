@@ -1,0 +1,84 @@
+station_id,station_name,lines_served,lon,lat
+RUH_01,Aishah bint Abi Bakr Street,L3_Orange,46.643664,24.60059
+RUH_02,Abu Dhabi Square,L5_Green,46.716729,24.706309
+RUH_03,Ad Dar Al Baida,L1_Blue,46.776305,24.56009
+RUH_04,Ad Dhabab,L5_Green,46.708488,24.709183
+RUH_05,Ad Douh,L3_Orange,46.588498,24.582423
+RUH_06,Airport T1-2,L4_Yellow,46.699872,24.961528
+RUH_07,Airport T3-4,L4_Yellow,46.703505,24.956393
+RUH_08,Airport T5,L4_Yellow,46.71047,24.940513
+RUH_09,Al Andalus,L6_Purple,46.790238,24.756747
+RUH_10,Al Aziziah,L1_Blue,46.760841,24.587291
+RUH_11,Al Bat'ha,L1_Blue,46.714693,24.638286
+RUH_12,Al Hamra,L2_Red;L6_Purple,46.77668,24.776274
+RUH_13,Al Hilla,L3_Orange,46.721306,24.631945
+RUH_14,Al Iman Hospital,L1_Blue,46.735721,24.600744
+RUH_15,Al Inma Bank,L1_Blue,46.680267,24.703403
+RUH_16,Al Jarradiyah,L3_Orange,46.697849,24.618372
+RUH_17,Al Khaleej,L2_Red,46.794337,24.782083
+RUH_18,Al Malaz,L3_Orange,46.744341,24.660595
+RUH_19,Al Margab,L3_Orange,46.725868,24.63423
+RUH_20,Al Murabba,L1_Blue,46.702383,24.66464
+RUH_21,Al Murooj,L1_Blue,46.654359,24.754621
+RUH_22,Al Owd,L1_Blue,46.721236,24.62539
+RUH_23,Al Rajhi Grand Mosque,L3_Orange,46.779144,24.680191
+RUH_24,Al Urubah,L1_Blue,46.675009,24.713432
+RUH_25,Al Wizarat,L5_Green,46.718363,24.676267
+RUH_26,Al Wurud,L2_Red,46.677271,24.73337
+RUH_27,Al Wurud 2,L1_Blue,46.671065,24.721802
+RUH_28,Al Yarmuk,L6_Purple,46.76628,24.791372
+RUH_29,An Naseem,L3_Orange;L6_Purple,46.827513,24.700575
+RUH_30,An Nuzhah,L2_Red,46.712899,24.748384
+RUH_31,Ar Rabi,L4_Yellow;L6_Purple,46.660163,24.786295
+RUH_32,As Salam,L6_Purple,46.811189,24.722734
+RUH_33,As Salhiyah,L3_Orange,46.732117,24.637332
+RUH_34,As Sulimaniyah,L5_Green,46.699582,24.712803
+RUH_35,At Takhassussi,L2_Red,46.654396,24.723734
+RUH_36,Bank Al Bilad,L1_Blue,46.683687,24.69649
+RUH_37,City Centre Ishbiliyah,L2_Red,46.810516,24.792098
+RUH_38,Courts Complex,L3_Orange,46.712088,24.62656
+RUH_39,Dhahrat Al Badiah,L3_Orange,46.65376,24.606651
+RUH_40,Dr. Sulaiman Al Habib,L1_Blue,46.625702,24.811541
+RUH_41,First Industrial City,L3_Orange,46.739179,24.644811
+RUH_42,GOSI,L5_Green,46.718181,24.686704
+RUH_43,Granada,L6_Purple,46.729092,24.786435
+RUH_44,Harun Ar Rasheed Road,L3_Orange,46.795934,24.68607
+RUH_45,Hassan ibn Thabit Street,L3_Orange,46.847662,24.712746
+RUH_46,Jarir District,L3_Orange,46.760339,24.673062
+RUH_47,Jeddah Road,L3_Orange,46.543573,24.59157
+RUH_48,Khalid Bin Al Waleed Road,L2_Red,46.759209,24.767739
+RUH_49,Khashm Al An,L3_Orange,46.860394,24.72135
+RUH_50,Khurais Road,L6_Purple,46.798817,24.740426
+RUH_51,King Abdulaziz City for Science and Technology,L2_Red,46.646781,24.720493
+RUH_52,King Abdulaziz Road,L2_Red,46.685202,24.736719
+RUH_53,King Abdullah Financial District,L1_Blue;L4_Yellow;L6_Purple,46.643085,24.767527
+RUH_54,King Fahad District,L1_Blue,46.659013,24.745397
+RUH_55,King Fahad District 2,L1_Blue,46.66342,24.736872
+RUH_56,King Fahad Library,L1_Blue,46.687079,24.689738
+RUH_57,King Fahad Stadium,L2_Red,46.836687,24.79321
+RUH_58,King Salman Oasis,L2_Red,46.639208,24.717206
+RUH_59,King Saud University,L2_Red,46.628081,24.70975
+RUH_60,"Ministry of Environment, Water and Agriculture",L5_Green,46.717725,24.66
+RUH_61,Manfouhah,L1_Blue,46.727513,24.610493
+RUH_62,Ministry of Defence,L5_Green,46.718241,24.667353
+RUH_63,Ministry of Education,L2_Red;L5_Green,46.695725,24.740882
+RUH_64,Ministry of Finance,L5_Green,46.716356,24.651509
+RUH_65,Ministry of Interior,L1_Blue,46.695012,24.674263
+RUH_66,National Museum,L1_Blue;L5_Green,46.713125,24.645361
+RUH_67,Officers Club,L5_Green,46.717908,24.698554
+RUH_68,PNU 1,L4_Yellow,46.717867,24.841619
+RUH_69,PNU 2,L4_Yellow,46.704335,24.859694
+RUH_70,Passport Department,L1_Blue,46.704314,24.659468
+RUH_71,Qasr Al Hokm,L1_Blue;L3_Orange,46.715963,24.628743
+RUH_72,Railway,L3_Orange,46.740209,24.649474
+RUH_73,Riyadh Exhibition Center,L2_Red,46.726455,24.754352
+RUH_74,SAB Bank,L1_Blue,46.616162,24.830019
+RUH_75,SABIC,L4_Yellow;L6_Purple,46.709679,24.807743
+RUH_76,STC,L1_Blue;L2_Red,46.666897,24.726757
+RUH_77,Salahaddin,L5_Green,46.700729,24.728338
+RUH_78,Skirinah,L1_Blue,46.725323,24.617594
+RUH_79,Sultanah,L3_Orange,46.686662,24.615051
+RUH_80,Transportation Center,L1_Blue,46.745847,24.597753
+RUH_81,Tuwaiq,L3_Orange,46.559891,24.585475
+RUH_82,Uthman Bin Affan Road,L4_Yellow;L6_Purple,46.696042,24.80149
+RUH_83,Western Station,L3_Orange,46.614803,24.581736

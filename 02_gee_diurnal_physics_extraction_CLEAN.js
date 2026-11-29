@@ -1,20 +1,20 @@
 /****************************************************************************************
- * Script 02: Riyadh Metro (N = 83) Diurnal Thermal Physics & GHSL P2023A Extraction (v3)
+ * Script 02: Riyadh Metro (N = 83) Diurnal Thermal Physics & GHSL P2023A Extraction
  * Platform: Google Earth Engine (JavaScript Code Editor)
  * Target Journal: Sustainable Cities and Society (Elsevier)
  *
  * CONFIGURED ASSETS (from GEE Cloud Project: <YOUR_GEE_PROJECT>):
- *   - projects/<YOUR_GEE_PROJECT>/assets/riyadh_voronoi_83_v3   (fields: station_id, area_sqkm)
- *   - projects/<YOUR_GEE_PROJECT>/assets/riyadh_rings_164_v3    (fields: ring_id, station_id, ring, area_sqkm)
+ *   - projects/<YOUR_GEE_PROJECT>/assets/riyadh_voronoi_83   (fields: station_id, area_sqkm)
+ *   - projects/<YOUR_GEE_PROJECT>/assets/riyadh_rings_164    (fields: ring_id, station_id, ring, area_sqkm)
  *
- * CRITICAL v3 SCIENTIFIC FIXES OVER v2:
+ * KEY SCIENTIFIC DESIGN CHOICES:
  * 1. MODIS Aqua MYD11A2 (Day ~13:30 LT & Night ~01:30 LT) extracted strictly at NATIVE
  *    1 km resolution & native MODIS Sinusoidal projection -- ZERO bilinear resampling,
  *    ZERO spatial smoothing, strict QC bitmasking (<= 2 K error).
  * 2. MODIS extracted ONLY at full station catchment scale (N = 83) -- NOT on sub-pixel
  *    0-400 m rings (<= 0.50 km^2 < 1 MODIS pixel). Landsat 30 m & GHSL 100 m extracted
  *    at BOTH catchment (N = 83) and concentric ring (164 rings: 83 inner + 81 outer).
- * 3. Fixes GHSL P2023A 11.1x scaling bug (caused in v2 by ee.Image.pixelArea() at 30m):
+ * 3. Applies exact GHSL P2023A native-area scaling (ee.Image.pixelArea() at 30 m would inflate values 11.1x):
  *    GHSL P2023A is natively in World Mollweide equal-area (100 m x 100 m = exact 10,000 m^2
  *    = 0.01 km^2 per cell):
  *    - GHS_POP/2020: population_count * 100.0  -> exact persons/km^2 (scale-invariant)
@@ -29,8 +29,8 @@
 // ======================================================================================
 // 1. VERIFIED USER ASSET PATHS (Project: <YOUR_GEE_PROJECT>)
 // ======================================================================================
-var ASSET_CATCHMENTS = 'projects/<YOUR_GEE_PROJECT>/assets/riyadh_voronoi_83_v3';
-var ASSET_RINGS      = 'projects/<YOUR_GEE_PROJECT>/assets/riyadh_rings_164_v3';
+var ASSET_CATCHMENTS = 'projects/<YOUR_GEE_PROJECT>/assets/riyadh_voronoi_83';
+var ASSET_RINGS      = 'projects/<YOUR_GEE_PROJECT>/assets/riyadh_rings_164';
 
 var catchments = ee.FeatureCollection(ASSET_CATCHMENTS);
 var rings      = ee.FeatureCollection(ASSET_RINGS);
@@ -163,7 +163,7 @@ var modisStack = modisComp.addBands(modisDiurnalRange).setDefaultProjection(modi
 // ======================================================================================
 // 4. GHSL P2023A (NATIVE 100 m MOLLWEIDE EQUAL-AREA -- EXACT PHYSICAL UNITS)
 //    Every GHSL P2023A pixel is exactly 100 m x 100 m = 10,000 m^2 = 0.01 km^2.
-//    Using exact constants (100.0 and 10000.0) prevents the v2 11.1x pixelArea() bug.
+//    Using exact constants (100.0 and 10000.0) avoids the 11.1x pixelArea() scaling error.
 // ======================================================================================
 var ghsPopRaw    = ee.Image('JRC/GHSL/P2023A/GHS_POP/2020').select('population_count');
 var ghsBuiltSRaw = ee.Image('JRC/GHSL/P2023A/GHS_BUILT_S/2020').select('built_surface');
@@ -364,7 +364,7 @@ var suhiNight = catchAll.aggregate_array('suhi_night_c');
 var popList   = catchAll.aggregate_array('ghsl_pop_density_sqkm');
 var bldgList  = catchAll.aggregate_array('ghsl_built_fraction');
 
-print('=== v3 AUTOMATED INTEGRITY & PHYSICS VERIFICATION (N = 83) ===');
+print('=== AUTOMATED INTEGRITY & PHYSICS VERIFICATION (N = 83) ===');
 print('MODIS Afternoon LST (degC) [min, mean, max, sd]:',
   aftList.reduce(ee.Reducer.minMax().combine(ee.Reducer.mean(), '', true).combine(ee.Reducer.stdDev(), '', true)));
 print('MODIS Night LST (degC) [min, mean, max, sd]:',
@@ -396,7 +396,7 @@ Map.addLayer(modisStack.select('lst_aqua_night_c'),
 Map.addLayer(desertMask.selfMask().clip(desertAnnulusGeom),
   {palette: ['f4d03f']}, 'Valid Bare-Soil Elev-Matched Desert Reference (15-25 km)', true);
 Map.addLayer(catchments.style({color: '000000', fillColor: '00000000', width: 1.5}),
-  {}, '83 Metro Catchments (v3)', true);
+  {}, '83 Metro Catchments', true);
 
 // ======================================================================================
 // 9. EXPORT CLEAN CSV TABLES TO GOOGLE DRIVE (MATCHING GEE SHP SHORT FIELD NAMES)
@@ -421,18 +421,18 @@ var ringSelectors = [
 
 Export.table.toDrive({
   collection: catchAll,
-  description: 'riyadh_gee_catchments_83_v3',
-  folder: 'Riyadh_Metro_TOD_v3',
-  fileNamePrefix: 'riyadh_gee_catchments_83_v3',
+  description: 'riyadh_gee_catchments_83',
+  folder: 'Riyadh_Metro_TOD',
+  fileNamePrefix: 'riyadh_gee_catchments_83',
   fileFormat: 'CSV',
   selectors: catchSelectors
 });
 
 Export.table.toDrive({
   collection: ringsFinal,
-  description: 'riyadh_gee_rings_164_v3',
-  folder: 'Riyadh_Metro_TOD_v3',
-  fileNamePrefix: 'riyadh_gee_rings_164_v3',
+  description: 'riyadh_gee_rings_164',
+  folder: 'Riyadh_Metro_TOD',
+  fileNamePrefix: 'riyadh_gee_rings_164',
   fileFormat: 'CSV',
   selectors: ringSelectors
 });
@@ -456,8 +456,8 @@ var refAuditFC = ee.FeatureCollection([
 
 Export.table.toDrive({
   collection: refAuditFC,
-  description: 'riyadh_gee_desert_reference_audit_v3',
-  folder: 'Riyadh_Metro_TOD_v3',
-  fileNamePrefix: 'riyadh_gee_desert_reference_audit_v3',
+  description: 'riyadh_gee_desert_reference_audit',
+  folder: 'Riyadh_Metro_TOD',
+  fileNamePrefix: 'riyadh_gee_desert_reference_audit',
   fileFormat: 'CSV'
 });
