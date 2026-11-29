@@ -69,7 +69,7 @@ MORPH_CLOSE_M = 25.0               # Morphological closing to fill minor intra-b
 STATION_CORE_M = 25.0              # Minimal station footprint guaranteeing containment (dist = 0.0 m)
 MIN_RING_AREA_SQM = 500.0          # Minimum valid area (0.0005 km^2) for a ring geometry
 
-# Official Riyadh Metro Reconciliation & Exclusion Audit (RCRC 94 Line-Records / "85 Headline" -> 83 Unique Complexes as of 31 May 2026)
+# Official Riyadh Metro Reconciliation & Exclusion Audit (RCRC 94 Line-Records -> 83 Unique Complexes as of 31 May 2026)
 EXCLUDED_STATIONS_AUDIT = [
     {
         "category": "RCRC Open-Data 94-to-83 Interchange Deduplication & Alias Reconciliation",
@@ -82,10 +82,10 @@ EXCLUDED_STATIONS_AUDIT = [
         "exclusion_rationale": (
             "RCRC's official open-data station roster lists 94 station-by-line records (L1=25, L2=15, L3=22, L4=9, L5=12, "
             "L6=11) that deduplicate to exactly 83 unique physical public station complexes after removing 2 shared-line "
-            "records at 3-line KAFD (RUH_53) and 9 shared-line records across the 9 two-line interchanges, accounting for "
-            "the gap relative to RCRC's headline '85 stations' figure. Station-name aliases are reconciled directly in the "
-            "83-station roster: Line 4 Governmental Complex (Station 65) is included as RUH_69 (PNU 2), and the northern "
-            "Line 1 terminus serving As Sahafah is included as RUH_74 (SAB Bank)."
+            "records at 3-line KAFD (RUH_53) and 9 shared-line records across the 9 two-line interchanges. "
+            "Station-name aliases are reconciled directly in the 83-station roster: Line 4 Governmental Complex "
+            "(Station 65) is included as RUH_69 (PNU 2), and the northern Line 1 terminus serving As Sahafah is "
+            "included as RUH_74 (SAB Bank)."
         ),
     },
     {
