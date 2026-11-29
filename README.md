@@ -2,7 +2,7 @@
 
 **Target Journal:** *Sustainable Cities and Society* (Elsevier)  
 **Anonymized Peer-Review Repository:** https://anonymous.4open.science/r/Riyadh-Metro-TOD-v3-8BCC/  
-**Operational Network Baseline:** 30 June 2025 (following the RCRC staged six-line public launch in December 2024–January 2025 and subsequent station openings through 26 June 2025; `N = 83` operational public complexes)  
+**Operational Network Baseline:** 31 May 2026 (following the RCRC staged six-line public launch in December 2024–January 2025 and subsequent staged station openings through Western Station [RUH_83] on 15 May 2026; `N = 83` operational public complexes; distinct from the JJA 2023–2025 summer satellite thermal observation epoch)  
 **Coordinate Reference Systems:** `EPSG:32638` (WGS 84 / UTM Zone 38N, metric analysis) & `EPSG:4326` (WGS 84, GEE asset ingestion)  
 **Deterministic Random Seed:** `42` (10,000 Dirichlet draws; 200 bootstrap resamples; 9,999 LISA permutations)
 
@@ -28,7 +28,7 @@
 ## 2. Exact Pipeline Execution Order
 
 1. **`01_osm_network_voronoi_pipeline.py`**  
-   Builds the multi-component walkable street graph (`>= 3` nodes, `45 m` crosswalk bridges, `180 m` station entrance connectors), computes independent `800 m` walksheds, constructs mutually exclusive `0–800 m` network Voronoi catchments (`0.00%` overlap, `0.0 m` station offset, `800.0 m` cap) and `164` concentric rings (`83` inner `0–400 m` + `81` outer `400–800 m`), and exports `geometry_audit_report.json` and `excluded_stations_audit.csv` (documenting the 30 June 2025 operational cutoff, RCRC/OSM reconciliation, the 2 deferred master-plan infill stations—As Sahafah on Line 1 and Governmental Complex on Line 4—and 13 closed-campus PNU APM stops).
+   Builds the multi-component walkable street graph (`>= 3` nodes, `45 m` crosswalk bridges, `180 m` station entrance connectors), computes independent `800 m` walksheds, constructs mutually exclusive `0–800 m` network Voronoi catchments (`0.00%` overlap, `0.0 m` station offset, `800.0 m` cap) and `164` concentric rings (`83` inner `0–400 m` + `81` outer `400–800 m`), and exports `geometry_audit_report.json` and `excluded_stations_audit.csv` (documenting the 31 May 2026 operational cutoff, RCRC/OSM reconciliation, the 2 deferred master-plan infill stations—As Sahafah on Line 1 and Governmental Complex on Line 4—and 13 closed-campus PNU APM stops).
 2. **`01b_consolidate_and_pack_gee.py`**  
    Applies `15 m` topological street intersection consolidation (Boeing, 2017), writes `riyadh_osm_network.csv`, and packages WGS84 shapefiles for GEE Asset upload.
 3. **`02_gee_diurnal_physics_extraction_CLEAN.js`** *(run in the Google Earth Engine Code Editor after uploading `outputs/gee_upload/riyadh_voronoi_83.zip` and `riyadh_rings_164.zip` as the assets `projects/<YOUR_GEE_PROJECT>/assets/riyadh_voronoi_83` and `projects/<YOUR_GEE_PROJECT>/assets/riyadh_rings_164`)*  
